@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Senior 2 Mathematics Exam • Pure Math (Algebra) • Eng Mahmoud Eltanboly</title>
+  <title>Statistics Exam • General Secondary • Eng Mohamed Mesbah</title>
 
   <!-- Mobile Web App Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Math Exam">
+  <meta name="apple-mobile-web-app-title" content="Statistics Exam">
   <meta name="theme-color" content="#0f0c29">
   <meta name="format-detection" content="telephone=no">
 
   <!-- SEO & Social Sharing -->
-  <meta name="description" content="Online Pure Mathematics Exam for Senior 2 (2nd Year Baccalaureate) - Arithmetic Sequences. Created by Eng Mahmoud Eltanboly.">
-  <meta property="og:title" content="Senior 2 Mathematics Exam • Arithmetic Sequences">
-  <meta property="og:description" content="Pure Mathematics (Algebra) • Chapter 2: Concept (1). Instructor: Eng Mahmoud Eltanboly.">
+  <meta name="description" content="Online Statistics Exam (General Secondary Languages) • Units 1, 2 & 4 • 25 Questions. Prepared by Eng Mohamed Mesbah.">
+  <meta property="og:title" content="Statistics Exam • General Secondary • Eng Mohamed Mesbah">
+  <meta property="og:description" content="Correlation & Regression, Advanced Measurements, and Probability Distributions (Booklet A • 25 Marks).">
   <meta property="og:type" content="website">
 
   <!-- Google Fonts -->
@@ -24,28 +24,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* CSS Variables */
     :root {
       --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
       --accent-primary: #6C63FF;
       --accent-primary-hover: #584ef5;
       --accent-secondary: #FF6584;
-      --accent-secondary-hover: #fa4f72;
       --color-success: #00C853;
       --color-warning: #FFD600;
       --color-error: #FF1744;
       --color-info: #00B0FF;
 
       --card-bg: rgba(255, 255, 255, 0.05);
-      --card-bg-subtle: rgba(255, 255, 255, 0.03);
-      --card-bg-active: rgba(108, 99, 255, 0.16);
+      --card-bg-active: rgba(108, 99, 255, 0.18);
       --card-border: rgba(255, 255, 255, 0.12);
-      --card-border-active: rgba(108, 99, 255, 0.65);
       --card-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.38);
 
       --text-white: #ffffff;
       --text-main: #f0f3fa;
-      --text-muted: rgba(240, 243, 250, 0.7);
+      --text-muted: rgba(240, 243, 250, 0.72);
       --text-dim: rgba(240, 243, 250, 0.45);
 
       --radius-sm: 10px;
@@ -54,12 +50,11 @@
       --radius-full: 9999px;
 
       --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --transition-bounce: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* Reset & Base */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -82,15 +77,24 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
       align-items: center;
       padding-top: var(--safe-top);
       padding-bottom: var(--safe-bottom);
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Watermark */
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Watermark & Ambient Orbs */
     .watermark-overlay {
       position: fixed;
       top: 0;
@@ -99,8 +103,8 @@
       height: 100vh;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.038;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='220' viewBox='0 0 380 220'%3E%3Ctext x='50%25' y='50%25' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='20' text-anchor='middle' dominant-baseline='middle' transform='rotate(-25 190 110)'%3EENG MAHMOUD ELTANBOLY%3C/text%3E%3C/svg%3E");
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='210' viewBox='0 0 360 210'%3E%3Ctext x='50%25' y='50%25' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='20' text-anchor='middle' dominant-baseline='middle' transform='rotate(-25 180 105)'%3EENG MOHAMED MESBAH%3C/text%3E%3C/svg%3E");
       background-repeat: repeat;
     }
 
@@ -153,7 +157,7 @@
       background: rgba(108, 99, 255, 0.16);
       border: 1px solid rgba(108, 99, 255, 0.35);
       border-radius: var(--radius-full);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #b8b3ff;
       margin-bottom: 1rem;
@@ -173,7 +177,7 @@
     }
 
     .subtitle {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-muted);
       text-align: center;
       line-height: 1.5;
@@ -202,9 +206,9 @@
       justify-content: center;
       gap: 0.6rem;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 1.6rem;
       border-radius: var(--radius-md);
       border: none;
       cursor: pointer;
@@ -217,42 +221,23 @@
       color: var(--text-white);
       box-shadow: 0 8px 24px rgba(108, 99, 255, 0.35);
     }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(108, 99, 255, 0.5);
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(108, 99, 255, 0.5); }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.14);
-      transform: translateY(-2px);
-    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
     .btn-success {
       background: linear-gradient(135deg, var(--color-success) 0%, #009624 100%);
       color: var(--text-white);
       box-shadow: 0 8px 24px rgba(0, 200, 83, 0.35);
     }
-    .btn-success:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 200, 83, 0.5);
-    }
+    .btn-success:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 200, 83, 0.5); }
 
-    /* Input Field */
-    .input-group {
-      width: 100%;
-      margin: 1.5rem 0 1.25rem 0;
-      text-align: left;
-    }
-    .input-label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-    }
+    /* Input */
+    .input-group { width: 100%; margin: 1.5rem 0 1.25rem 0; text-align: left; }
+    .input-label { display: block; font-size: 0.9rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.5rem; }
     .text-input {
       width: 100%;
       font-family: inherit;
@@ -271,13 +256,15 @@
       background: rgba(255, 255, 255, 0.09);
     }
 
-    /* Top Sticky Header for Exam */
+    /* Sticky Top Bar */
     .exam-top-bar {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 12, 41, 0.85);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: rgba(15, 12, 41, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--card-border);
@@ -314,24 +301,31 @@
       100% { transform: scale(1.05); }
     }
 
-    /* Progress bar */
     .progress-track {
       width: 100%;
       height: 6px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-full);
       overflow: hidden;
-      margin-top: 0.6rem;
+      margin-top: 0.75rem;
     }
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-      width: 5%;
+      width: 4%;
       border-radius: var(--radius-full);
       transition: width 0.3s ease;
     }
 
-    /* Section Header */
+    .q-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
     .section-pill {
       display: inline-block;
       padding: 0.35rem 0.85rem;
@@ -339,23 +333,31 @@
       border: 1px solid rgba(255, 101, 132, 0.35);
       border-radius: var(--radius-full);
       color: #ff94ab;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
-    /* Question Box */
-    .question-title {
-      font-size: 1.25rem;
+    .source-pill {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      background: rgba(0, 176, 255, 0.14);
+      border: 1px solid rgba(0, 176, 255, 0.3);
+      border-radius: var(--radius-full);
+      color: #40c4ff;
+      font-size: 0.76rem;
       font-weight: 600;
-      line-height: 1.6;
-      color: var(--text-white);
-      margin-bottom: 1.5rem;
     }
 
-    /* Options Grid */
+    .question-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--text-white);
+      margin-bottom: 1.35rem;
+    }
+
     .options-list {
       display: flex;
       flex-direction: column;
@@ -407,7 +409,6 @@
       border-color: var(--accent-primary);
       color: #fff;
     }
-
     .option-text {
       font-size: 1.05rem;
       font-weight: 500;
@@ -416,20 +417,16 @@
       line-height: 1.45;
     }
 
-    /* Navigator Pills */
+    /* Navigation Grid (25 questions) */
     .nav-grid {
       display: grid;
-      grid-template-columns: repeat(10, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
       gap: 0.5rem;
       width: 100%;
-      margin: 1.5rem 0;
-      padding-top: 1rem;
+      margin: 1.5rem 0 0.25rem 0;
+      padding-top: 1.15rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
-    @media (max-width: 600px) {
-      .nav-grid { grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
-    }
-
     .nav-pill {
       aspect-ratio: 1;
       display: flex;
@@ -444,24 +441,165 @@
       cursor: pointer;
       transition: var(--transition-smooth);
     }
-    .nav-pill:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-    .nav-pill.answered {
-      background: rgba(0, 200, 83, 0.18);
-      border-color: rgba(0, 200, 83, 0.5);
-      color: #00E676;
-    }
+    .nav-pill:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .nav-pill.answered { background: rgba(0, 200, 83, 0.18); border-color: rgba(0, 200, 83, 0.5); color: #00E676; }
     .nav-pill.current {
       background: var(--accent-primary);
       border-color: var(--accent-primary);
       color: #fff;
-      transform: scale(1.08);
+      transform: scale(1.06);
       box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4);
     }
 
-    /* Modal Overlay */
+    /* Results Screen */
+    .results-card { text-align: center; }
+    .score-circle-wrapper {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 1.5rem auto 1.25rem auto;
+    }
+    .score-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .score-circle-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 12; }
+    .score-circle-fill {
+      fill: none;
+      stroke: url(#scoreGradient);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 439.8;
+      stroke-dashoffset: 439.8;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .score-circle-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-percentage { font-size: 2.15rem; font-weight: 800; color: var(--text-white); line-height: 1; }
+    .score-fraction { font-size: 0.95rem; font-weight: 600; color: var(--text-muted); margin-top: 0.3rem; }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 0.5rem 1.4rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .grade-excellent { background: rgba(0, 200, 83, 0.15); border: 1.5px solid var(--color-success); color: #69f0ae; }
+    .grade-very-good { background: rgba(108, 99, 255, 0.15); border: 1.5px solid var(--accent-primary); color: #b9b4ff; }
+    .grade-good { background: rgba(255, 214, 0, 0.15); border: 1.5px solid var(--color-warning); color: #ffe57f; }
+    .grade-pass { background: rgba(255, 145, 0, 0.15); border: 1.5px solid #FF9100; color: #ffb74d; }
+    .grade-fail { background: rgba(255, 23, 68, 0.15); border: 1.5px solid var(--color-error); color: #ff5252; }
+
+    .stats-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+    @media (min-width: 540px) {
+      .stats-summary-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 1rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .stat-box-val { font-size: 1.35rem; font-weight: 800; color: #fff; }
+    .stat-box-lbl { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+    .results-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Review Screen */
+    .review-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .review-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+    .review-item {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+    .review-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .review-q-num { font-weight: 700; font-size: 1rem; color: #a5b4fc; }
+    .review-status-tag {
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .review-status-tag.correct { background: rgba(0, 200, 83, 0.16); color: #00E676; border: 1px solid rgba(0, 200, 83, 0.4); }
+    .review-status-tag.incorrect { background: rgba(255, 23, 68, 0.16); color: #FF5252; border: 1px solid rgba(255, 23, 68, 0.4); }
+    .review-status-tag.unanswered { background: rgba(255, 214, 0, 0.16); color: #FFD600; border: 1px solid rgba(255, 214, 0, 0.4); }
+
+    .review-question-text { font-size: 1.02rem; line-height: 1.6; color: #fff; margin-bottom: 1rem; }
+    .review-options { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .review-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+    }
+    .review-option.correct-choice { background: rgba(0, 200, 83, 0.14); border-color: #00C853; }
+    .review-option.wrong-choice { background: rgba(255, 23, 68, 0.14); border-color: #FF1744; }
+    .review-explanation {
+      background: rgba(108, 99, 255, 0.1);
+      border-left: 3px solid var(--accent-primary);
+      padding: 0.75rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #dbeafe;
+    }
+
+    /* Modals */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -479,11 +617,7 @@
       opacity: 0;
       transition: opacity 0.3s ease;
     }
-    .modal-overlay.active {
-      display: flex;
-      opacity: 1;
-    }
-
+    .modal-overlay.active { display: flex; opacity: 1; }
     .modal-card {
       background: #181534;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -496,81 +630,188 @@
       transform: scale(0.95);
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .modal-overlay.active .modal-card {
-      transform: scale(1);
+    .modal-overlay.active .modal-card { transform: scale(1); }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgba(24, 21, 52, 0.95);
+      border: 1px solid rgba(108, 99, 255, 0.5);
+      color: #fff;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
-    /* Footer */
     .app-footer {
       margin-top: 2.5rem;
       text-align: center;
       font-size: 0.85rem;
       color: var(--text-dim);
     }
-    .app-footer strong {
-      color: var(--text-muted);
+    .app-footer strong { color: var(--text-muted); }
+
+    
+    /* Embedded Diagram & Table Styles */
+    .diagram-container {
+      margin: 1.15rem 0;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
     }
+    .exam-diagram {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.28));
+    }
+    .data-table-wrapper {
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .exam-data-table {
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(108, 99, 255, 0.38);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.95rem;
+      min-width: 280px;
+    }
+    .exam-data-table th, .exam-data-table td {
+      padding: 0.55rem 0.95rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .exam-data-table th {
+      background: rgba(108, 99, 255, 0.25);
+      color: #FFD600;
+      font-weight: 700;
+    }
+    .exam-data-table td {
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .stem-leaf-wrapper {
+      margin: 1.1rem auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .stem-leaf-table {
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 101, 132, 0.4);
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 240px;
+    }
+    .stem-leaf-table th {
+      background: rgba(255, 101, 132, 0.25);
+      color: #FF8BA7;
+      padding: 0.5rem 1.2rem;
+      border-bottom: 2px solid rgba(255, 101, 132, 0.4);
+      font-weight: 700;
+    }
+    .stem-leaf-table td {
+      padding: 0.45rem 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    .stem-leaf-table td:first-child {
+      border-right: 2px solid rgba(255, 255, 255, 0.25);
+      font-weight: 700;
+      color: #FFD600;
+      text-align: right;
+    }
+    .stem-leaf-table td:last-child {
+      text-align: left;
+    }
+    .stem-leaf-key {
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
 
-  <!-- Watermark & Ambient Orbs -->
+  <canvas id="confetti-canvas"></canvas>
   <div class="watermark-overlay"></div>
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
 
   <main class="app-container">
 
-    <!-- ============================================================== -->
-    <!-- SCREEN 1: START EXAM SCREEN                                   -->
-    <!-- ============================================================== -->
+    <!-- SCREEN 1: START SCREEN -->
     <section id="screen-start" class="screen active">
-      <div class="glass-card" style="text-align: center; max-width: 620px;">
-        
+      <div class="glass-card" style="text-align: center; max-width: 630px;">
+
         <div class="brand-pill">
-          <span>∑</span> Senior 2 • 2nd Year Baccalaureate
+          <span>📊</span> General Secondary • Booklet A
         </div>
 
-        <h1 class="gradient-title">Senior 2 Mathematics Examination</h1>
-        <p class="subtitle" style="margin-bottom: 0.35rem; font-weight: 600; color: #a5b4fc;">
-          Pure Mathematics (Algebra) • Chapter 2
+        <h1 class="gradient-title">Statistics Examination</h1>
+        <p class="subtitle" style="margin-bottom: 0.3rem; font-weight: 600; color: #a5b4fc;">
+          General Secondary (Languages) • 2025 / 2026
         </p>
-        <p class="subtitle" style="margin-bottom: 1.5rem;">
-          Concept (1): Arithmetic Sequences
+        <p class="subtitle" style="margin-bottom: 1.4rem;">
+          Units: [1] Correlation &amp; Regression • [2] Advanced Measurements • [4] Probability
         </p>
 
         <!-- Instructor Badge -->
-        <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.25rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-full); margin-bottom: 1.5rem; font-size: 0.95rem; font-weight: 600; color: #ffd600;">
-          <span>👨‍🏫</span> Prepared by: Eng Mahmoud Eltanboly
+        <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.35rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-full); margin-bottom: 1.5rem; font-size: 0.95rem; font-weight: 600; color: #ffd600;">
+          <span>👨‍🏫</span> Prepared by: Eng Mohamed Mesbah
         </div>
 
         <!-- Exam Details Grid -->
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-bottom: 1.75rem; text-align: left;">
           <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 0.85rem 1rem;">
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 600;">⏱️ Duration</div>
-            <div style="font-size: 1.05rem; font-weight: 700; color: #fff;">60 Minutes (1 Hour)</div>
+            <div style="color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 600;">⏱️ Time Allowed</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #fff;">90 Minutes</div>
           </div>
           <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 0.85rem 1rem;">
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 600;">📝 Questions</div>
-            <div style="font-size: 1.05rem; font-weight: 700; color: #fff;">20 Questions</div>
+            <div style="color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 600;">📝 Questions</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #fff;">25 Questions</div>
           </div>
           <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 0.85rem 1rem;">
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 600;">🎯 Total Marks</div>
-            <div style="font-size: 1.05rem; font-weight: 700; color: #fff;">40 Marks (2 pts/Q)</div>
+            <div style="color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 600;">🎯 Total Marks</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #fff;">25 Marks (1 pt/Q)</div>
           </div>
           <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 0.85rem 1rem;">
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 600;">🔒 Submission</div>
-            <div style="font-size: 1.05rem; font-weight: 700; color: #00E676;">Teacher Dashboard</div>
+            <div style="color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 600;">✨ Grading</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #00E676;">Instant Score &amp; Review</div>
           </div>
         </div>
 
-        <!-- Student Name Input -->
         <div class="input-group">
-          <label class="input-label" for="studentNameInput">Please enter your full name:</label>
+          <label class="input-label" for="studentNameInput">Student Full Name (الاسم رباعياً):</label>
           <input type="text" id="studentNameInput" class="text-input" placeholder="e.g. Ahmed Mohamed" autocomplete="name" required>
         </div>
 
-        <button id="btnStartExam" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">
+        <button id="btnStartExam" class="btn btn-primary" style="width: 100%; font-size: 1.08rem; padding: 1rem;">
           <span>Start Examination</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
@@ -580,54 +821,49 @@
       </div>
     </section>
 
-    <!-- ============================================================== -->
-    <!-- SCREEN 2: ACTIVE EXAM SCREEN                                  -->
-    <!-- ============================================================== -->
+    <!-- SCREEN 2: ACTIVE EXAM SCREEN -->
     <section id="screen-exam" class="screen">
-      
-      <!-- Top Sticky Bar -->
+
       <div class="exam-top-bar">
         <div>
-          <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
-            Senior 2 Pure Math • Eng Mahmoud Eltanboly
+          <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 500;">
+            Statistics Booklet A • Eng Mohamed Mesbah
           </div>
           <div style="font-size: 1rem; font-weight: 700; color: #fff;">
-            Question <span id="currentQNum">1</span> of <span id="totalQNum">20</span>
+            Question <span id="currentQNum">1</span> of <span id="totalQNum">25</span>
           </div>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 0.85rem;">
           <div id="examTimer" class="timer-badge">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            <span id="timerText">60:00</span>
+            <span id="timerText">90:00</span>
           </div>
 
-          <button id="btnSubmitExam" class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+          <button id="btnSubmitExam" class="btn btn-success" style="padding: 0.55rem 1.05rem; font-size: 0.9rem;">
             Submit Exam
           </button>
         </div>
       </div>
 
-      <!-- Question Card -->
       <div class="glass-card" style="margin-bottom: 1.25rem;">
-        <div id="sectionPill" class="section-pill">Section 1: Arithmetic Mean</div>
-        
+        <div class="q-meta-row">
+          <div id="sectionPill" class="section-pill">Unit 1</div>
+          <div id="sourcePill" class="source-pill">2nd Session 2024</div>
+        </div>
+
         <div class="progress-track">
           <div id="examProgressFill" class="progress-fill"></div>
         </div>
 
         <div style="margin-top: 1.25rem;">
-          <h2 id="questionText" class="question-title">Loading question...</h2>
-
-          <div id="optionsContainer" class="options-list">
-            <!-- Dynamically populated options -->
-          </div>
+          <div id="questionText" class="question-title">Loading question...</div>
+          <div id="optionsContainer" class="options-list"></div>
         </div>
 
-        <!-- Navigation Buttons -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
           <button id="btnPrevQ" class="btn btn-secondary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -644,78 +880,102 @@
           </button>
         </div>
 
-        <!-- Question Navigator Grid -->
-        <div class="nav-grid" id="questionNavGrid">
-          <!-- 20 pills generated here -->
-        </div>
-
+        <div class="nav-grid" id="questionNavGrid"></div>
       </div>
 
     </section>
 
-    <!-- ============================================================== -->
-    <!-- SCREEN 3: CONFIRMATION SUCCESS SCREEN (PRIVACY SECURED)        -->
-    <!-- ============================================================== -->
+    <!-- SCREEN 3: RESULTS SCREEN -->
     <section id="screen-results" class="screen">
-      <div class="glass-card" style="text-align: center; max-width: 600px; padding: 2.5rem 1.75rem;">
-        
-        <!-- Big Animated Glowing Checkmark -->
-        <div style="margin: 0 auto 1.5rem auto; width: 90px; height: 90px; border-radius: 50%; background: rgba(0, 200, 83, 0.15); border: 2.5px solid #00C853; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 35px rgba(0, 200, 83, 0.35);">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00C853" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
+      <div class="glass-card results-card" style="max-width: 680px;">
+
+        <div class="brand-pill">
+          <span>🎓</span> Examination Completed
+        </div>
+
+        <h1 class="gradient-title">Exam Results</h1>
+        <p id="results-student-name" class="subtitle" style="margin-bottom: 0.5rem; font-weight: 600; color: #FFD600; font-size: 1.08rem;">Student Name</p>
+
+        <!-- Circular Score Ring -->
+        <div class="score-circle-wrapper">
+          <svg class="score-svg" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6C63FF" />
+                <stop offset="100%" stop-color="#FF6584" />
+              </linearGradient>
+            </defs>
+            <circle class="score-circle-bg" cx="80" cy="80" r="70"></circle>
+            <circle id="score-circle-bar" class="score-circle-fill" cx="80" cy="80" r="70"></circle>
           </svg>
-        </div>
-
-        <h1 class="gradient-title" style="font-size: 1.85rem; margin-bottom: 0.35rem;">Exam Submitted Successfully!</h1>
-        <p style="color: #00E676; font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem;">تم تسليم الامتحان بنجاح</p>
-        
-        <p class="subtitle" style="margin-bottom: 1.5rem; line-height: 1.6; color: var(--text-main);">
-          Thank you, <strong id="results-student-name" style="color: #FFD600; font-size: 1.15rem;">Student Name</strong>!<br>
-          Your examination responses have been safely recorded.
-        </p>
-
-        <!-- Receipt Details Box -->
-        <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.75rem; text-align: left;">
-          <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.95rem;">
-            <span style="color: var(--text-muted);">Subject:</span>
-            <span style="font-weight: 600; color: #fff;">Pure Mathematics (Algebra)</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.95rem;">
-            <span style="color: var(--text-muted);">Level / Stage:</span>
-            <span style="font-weight: 600; color: #fff;">2nd Year Baccalaureate (Senior 2)</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.95rem;">
-            <span style="color: var(--text-muted);">Topic:</span>
-            <span style="font-weight: 600; color: #fff;">Concept (1): Arithmetic Sequences</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.95rem;">
-            <span style="color: var(--text-muted);">Instructor:</span>
-            <span style="font-weight: 700; color: #a5b4fc;">Eng Mahmoud Eltanboly</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.95rem;">
-            <span style="color: var(--text-muted);">Time Taken:</span>
-            <span id="stat-time-taken" style="font-weight: 600; color: #fff;">00:00</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.95rem;">
-            <span style="color: var(--text-muted);">Submission Status:</span>
-            <span style="color: #00C853; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #00C853; display: inline-block;"></span>
-              Submitted & Logged
-            </span>
+          <div class="score-circle-content">
+            <div id="result-percentage" class="score-percentage">0%</div>
+            <div id="result-score-fraction" class="score-fraction">0 / 25</div>
           </div>
         </div>
 
-        <!-- Privacy & Teacher Review Notice -->
-        <div style="background: rgba(108, 99, 255, 0.08); border: 1px solid rgba(108, 99, 255, 0.25); border-radius: 14px; padding: 1.15rem 1.25rem; margin-bottom: 1.5rem; text-align: center; font-size: 0.92rem; color: #e2e8f0; line-height: 1.6;">
-          🔒 <strong>Confidential Teacher Review:</strong><br>
-          Your full responses and grades have been transmitted directly to <strong>Eng Mahmoud Eltanboly's</strong> Teacher Dashboard.<br>
-          Final results and feedback will be announced directly by your teacher.
+        <!-- Grade Badge -->
+        <div id="result-grade-badge" class="grade-badge grade-excellent">Excellent</div>
+
+        <!-- Stats Grid -->
+        <div class="stats-summary-grid">
+          <div class="stat-box">
+            <span id="stat-correct-count" class="stat-box-val" style="color: var(--color-success);">0</span>
+            <span class="stat-box-lbl">Correct</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-incorrect-count" class="stat-box-val" style="color: var(--color-error);">0</span>
+            <span class="stat-box-lbl">Incorrect</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-time-taken" class="stat-box-val">00:00</span>
+            <span class="stat-box-lbl">Time Taken</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-accuracy" class="stat-box-val">0%</span>
+            <span class="stat-box-lbl">Accuracy</span>
+          </div>
         </div>
 
-        <p style="color: var(--text-dim); font-size: 0.85rem;">
-          You can safely close this page now. Best wishes! 🌟
-        </p>
+        <div class="results-actions">
+          <button class="btn btn-primary" onclick="showReviewScreen()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Review Answers &amp; Model Key</span>
+          </button>
 
+          <button class="btn btn-secondary" onclick="retakeExam()">
+            <span>Retake Exam</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 4: DETAILED REVIEW SCREEN -->
+    <section id="screen-review" class="screen">
+      <div class="glass-card">
+        <div class="review-header">
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 800; color: #fff;">Detailed Answer Review</h2>
+            <p id="reviewSubtitle" style="font-size: 0.9rem; color: var(--text-muted);">Model Answer &amp; Step-by-Step Solutions</p>
+          </div>
+          <button class="btn btn-secondary" onclick="showScreen('screen-results')">
+            ← Back to Score
+          </button>
+        </div>
+
+        <div id="reviewQuestionsList" class="review-list"></div>
+
+        <div style="text-align: center; margin-top: 1.75rem;">
+          <button class="btn btn-primary" onclick="showScreen('screen-results')">
+            ← Back to Exam Summary
+          </button>
+        </div>
       </div>
     </section>
 
@@ -725,7 +985,7 @@
         <h3 style="font-size: 1.35rem; color: #fff; margin-bottom: 0.75rem;">Submit Examination?</h3>
         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5;">
           Are you sure you want to finish and submit your exam?<br>
-          You have answered <strong id="modalAnsweredCount" style="color: #00E676;">0</strong> out of <strong>20</strong> questions.
+          You have answered <strong id="modalAnsweredCount" style="color: #00E676;">0</strong> out of <strong>25</strong> questions.
         </p>
         <div style="display: flex; justify-content: center; gap: 1rem;">
           <button id="btnCancelSubmit" class="btn btn-secondary">Review Answers</button>
@@ -740,7 +1000,7 @@
         <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⏱️</div>
         <h3 style="font-size: 1.35rem; color: #FFD600; margin-bottom: 0.75rem;">Time Has Expired!</h3>
         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
-          The 60-minute time limit has ended. Your answers are being submitted automatically to Eng Mahmoud Eltanboly...
+          The 90-minute time limit has ended. Your answers are being submitted automatically...
         </p>
       </div>
     </div>
@@ -749,309 +1009,400 @@
     <div id="loadingModal" class="modal-overlay">
       <div class="modal-card">
         <div style="width: 48px; height: 48px; border: 4px solid rgba(108,99,255,0.2); border-top-color: var(--accent-primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1rem auto;"></div>
-        <h4 style="color: #fff; margin-bottom: 0.35rem;">Submitting Exam...</h4>
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Connecting to Eng Mahmoud Eltanboly's dashboard</p>
+        <h4 style="color: #fff; margin-bottom: 0.35rem;">Grading &amp; Submitting Exam...</h4>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Saving results for Eng Mohamed Mesbah</p>
       </div>
     </div>
 
-    <!-- Footer -->
     <footer class="app-footer">
-      <p>© 2026 <strong>Senior 2 Mathematics Examination</strong> • Pure Mathematics (Algebra)</p>
-      <p style="margin-top: 0.25rem;">Prepared with excellence by <strong>Eng Mahmoud Eltanboly</strong></p>
+      <p>© 2026 <strong>Statistics Examination • General Secondary (Languages)</strong></p>
+      <p style="margin-top: 0.25rem;">Prepared by <strong>Eng Mohamed Mesbah</strong></p>
     </footer>
 
   </main>
 
-  <style>
-    @keyframes spin { to { transform: rotate(360deg); } }
-  </style>
+  <div id="toast-container"></div>
 
-  <!-- Application Logic -->
   <script>
     const EXAM_QUESTIONS = [
   {
     "id": 1,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "If (a, 6, 2a) form an arithmetic sequence, then the value of a = ............",
+    "section": "Unit 1 • Linear Correlation and Regression Analysis",
+    "topic": "Correlation Scale Range",
+    "source": "2nd Session 2024",
+    "question": "The correlation coefficient is a relatively quantitative scale measuring how much the two variables are correlated, where <em>r</em> belongs to the interval:",
     "options": [
-      "2",
-      "3",
-      "4",
-      "6"
+      "[ 0 , 1 ]",
+      "] −1 , 1 [",
+      "[ −1 , 1 ]",
+      "[ −1 , 1 ] − {0}"
     ],
     "correctAnswer": 2,
-    "marks": 2,
-    "explanation": "In an arithmetic sequence, the middle term is the arithmetic mean of its adjacent terms:<br>6 − a = 2a − 6 &nbsp;⇒&nbsp; 3a = 12 &nbsp;⇒&nbsp; <strong>a = 4</strong>.<br>Alternatively: (a + 2a)/2 = 6 &nbsp;⇒&nbsp; 3a/2 = 6 &nbsp;⇒&nbsp; 3a = 12 &nbsp;⇒&nbsp; a = 4."
+    "explanation": "The linear correlation coefficient <em>r</em> always lies between −1 and +1 inclusive: <strong>−1 ≤ <em>r</em> ≤ 1</strong>, so it belongs to the closed interval <strong>[ −1 , 1 ]</strong>."
   },
   {
     "id": 2,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "If (6, x, 16) is an arithmetic sequence, then the arithmetic mean x = ............",
+    "section": "Unit 1 • Linear Correlation and Regression Analysis",
+    "topic": "Spearman's Rank Formula",
+    "source": "1st Session 2023",
+    "question": "When calculating Spearman's rank correlation coefficient (<em>r</em>) between two variables <em>X</em> and <em>y</em>, if &sum;<em>D</em><sup>2</sup> = 35 and <em>n</em> = 6, then <em>r</em> equals:",
     "options": [
-      "9",
-      "10",
-      "11",
-      "22"
+      "−0.5",
+      "zero",
+      "0.5",
+      "1"
     ],
-    "correctAnswer": 2,
-    "marks": 2,
-    "explanation": "The arithmetic mean of 6 and 16 is:<br>x = (6 + 16) / 2 = 22 / 2 = <strong>11</strong>."
+    "correctAnswer": 1,
+    "explanation": "Using Spearman's formula: <em>r</em> = 1 − [ 6 &sum;<em>D</em><sup>2</sup> / (<em>n</em>(<em>n</em><sup>2</sup> − 1)) ]<br>⇒ <em>r</em> = 1 − [ (6 × 35) / (6 × (36 − 1)) ] = 1 − (210 / 210) = 1 − 1 = <strong>zero</strong>."
   },
   {
     "id": 3,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "In the arithmetic sequence (a<sub>n</sub>), if a<sub>11</sub> = 3 and a<sub>12</sub> = 9, then the common difference d = ............",
+    "section": "Unit 1 • Linear Correlation and Regression Analysis",
+    "topic": "Regression Error of y on X",
+    "source": "Exercise 2 - Lesson 2",
+    "question": "If the regression line equation of <em>y</em> on <em>X</em> is <em>ŷ</em> = 0.2<em>X</em> + 3 and the table value of <em>y</em> when <em>X</em> = 5 is 4.6, then the error in the value of <em>y</em> equals:",
     "options": [
-      "3",
-      "6",
-      "9",
-      "12"
+      "4",
+      "−0.6",
+      "0.4",
+      "0.6"
     ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "The common difference d is the difference between any term and its preceding term:<br>d = a<sub>12</sub> − a<sub>11</sub> = 9 − 3 = <strong>6</strong>."
+    "correctAnswer": 3,
+    "explanation": "Predicted value at <em>X</em> = 5: <em>ŷ</em> = 0.2(5) + 3 = 1 + 3 = 4.<br>Amount of error = | Table value − Predicted value | = | 4.6 − 4 | = <strong>0.6</strong>."
   },
   {
     "id": 4,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "If (x, 6, x<sup>2</sup>) are three consecutive terms of an arithmetic sequence, then the value of x can be:",
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Measures of Dispersion",
+    "source": "School Book Exercise",
+    "question": "Each of the following statistical parameters is considered a measurement for dispersion EXCEPT:",
     "options": [
-      "3 or −4",
-      "2 or −6",
-      "4 or −3",
-      "6 or 1"
+      "The range",
+      "The median",
+      "Standard deviation",
+      "Semi-interquartile"
     ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "By definition of an arithmetic sequence:<br>6 − x = x<sup>2</sup> − 6 &nbsp;⇒&nbsp; x<sup>2</sup> + x − 12 = 0.<br>Factoring: (x + 4)(x − 3) = 0 &nbsp;⇒&nbsp; <strong>x = 3 or x = −4</strong>."
+    "correctAnswer": 1,
+    "explanation": "The range, standard deviation, and semi-interquartile range measure dispersion (spread), whereas <strong>The median</strong> is a measure of central tendency."
   },
   {
     "id": 5,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "[Problem Solving] Given the arithmetic sequence: (A, 17, B, 5, ...)<br>Find the common difference d, and the values of A and B:",
-    "options": [
-      "d = −6 , A = 23 , B = 11",
-      "d = 6 , A = 11 , B = 23",
-      "d = −4 , A = 21 , B = 13",
-      "d = −6 , A = 17 , B = 11"
-    ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "Since 17, B, 5 are consecutive terms: B is the arithmetic mean of 17 and 5:<br>B = (17 + 5) / 2 = 22 / 2 = 11.<br>Common difference d = 5 − 11 = −6 (or 11 − 17 = −6).<br>First term A = 17 − d = 17 − (−6) = 23.<br>Therefore: <strong>d = −6, A = 23, B = 11</strong>."
-  },
-  {
-    "id": 6,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "If the general term of an arithmetic sequence is a<sub>n</sub> = 3n − 5, then the first term a and the common difference d are:",
-    "options": [
-      "(−2, 3)",
-      "(2, 3)",
-      "(−2, −3)",
-      "(−3, 2)"
-    ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "First term a<sub>1</sub> = 3(1) − 5 = −2.<br>Second term a<sub>2</sub> = 3(2) − 5 = 1.<br>Common difference d = a<sub>2</sub> − a<sub>1</sub> = 1 − (−2) = 3 (the coefficient of n).<br>Thus: <strong>(a, d) = (−2, 3)</strong>."
-  },
-  {
-    "id": 7,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "An arithmetic sequence has first term a<sub>1</sub> = 7 and sixth term a<sub>6</sub> = 17. The common difference d = ............",
-    "options": [
-      "−2",
-      "−1",
-      "1",
-      "2"
-    ],
-    "correctAnswer": 3,
-    "marks": 2,
-    "explanation": "Using the general term formula: a<sub>6</sub> = a<sub>1</sub> + 5d<br>⇒ 17 = 7 + 5d &nbsp;⇒&nbsp; 5d = 10 &nbsp;⇒&nbsp; <strong>d = 2</strong>."
-  },
-  {
-    "id": 8,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "In an arithmetic sequence, if a = 4 and d = 3, then the value of the 7th term a<sub>7</sub> = ............",
-    "options": [
-      "19",
-      "22",
-      "25",
-      "28"
-    ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "a<sub>7</sub> = a + 6d = 4 + 6(3) = 4 + 18 = <strong>22</strong>."
-  },
-  {
-    "id": 9,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "In an arithmetic sequence, if d = 4 and a<sub>8</sub> = 33, then the rule for the general term a<sub>n</sub> is:",
-    "options": [
-      "4n − 3",
-      "4n + 1",
-      "4n + 5",
-      "3n + 4"
-    ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "a<sub>8</sub> = a + 7d &nbsp;⇒&nbsp; 33 = a + 7(4) = a + 28 &nbsp;⇒&nbsp; a = 5.<br>Then a<sub>n</sub> = a + (n − 1)d = 5 + 4(n − 1) = <strong>4n + 1</strong>."
-  },
-  {
-    "id": 10,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "[Problem Solving] In an arithmetic sequence (a<sub>n</sub>), the 3rd term is 10 and the 8th term is 50 (a<sub>3</sub> = 10, a<sub>8</sub> = 50).<br>Find the first term a, the common difference d, and deduce a<sub>15</sub>:",
-    "options": [
-      "a = −6 , d = 8 , a₁₅ = 106",
-      "a = 2 , d = 4 , a₁₅ = 58",
-      "a = −4 , d = 7 , a₁₅ = 94",
-      "a = −6 , d = 8 , a₁₅ = 114"
-    ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "a<sub>3</sub> = a + 2d = 10<br>a<sub>8</sub> = a + 7d = 50<br>Subtracting gives: 5d = 40 &nbsp;⇒&nbsp; <strong>d = 8</strong>.<br>Substitute: a + 2(8) = 10 &nbsp;⇒&nbsp; <strong>a = −6</strong>.<br>General term: a<sub>n</sub> = −6 + 8(n − 1) = 8n − 14.<br>a<sub>15</sub> = 8(15) − 14 = 120 − 14 = <strong>106</strong>."
-  },
-  {
-    "id": 11,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "In the arithmetic sequence (1, 4, 7, 10, ...), the order of the first term whose value is strictly greater than 100 is:",
-    "options": [
-      "a₁₅",
-      "a₂₅",
-      "a₃₄",
-      "a₃₅"
-    ],
-    "correctAnswer": 3,
-    "marks": 2,
-    "explanation": "First term a = 1, common difference d = 3.<br>Set a<sub>n</sub> > 100 &nbsp;⇒&nbsp; 1 + 3(n − 1) > 100 &nbsp;⇒&nbsp; 3n − 2 > 100 &nbsp;⇒&nbsp; 3n > 102 &nbsp;⇒&nbsp; n > 34.<br>Since n is an integer, the first term is n = 35, which is <strong>a<sub>35</sub></strong>."
-  },
-  {
-    "id": 12,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "In the arithmetic sequence (1, 4, 7, 10, ...), the order of the term that equals 40 is:",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "15"
-    ],
-    "correctAnswer": 2,
-    "marks": 2,
-    "explanation": "a<sub>n</sub> = 40 &nbsp;⇒&nbsp; 1 + 3(n − 1) = 40 &nbsp;⇒&nbsp; 3(n − 1) = 39 &nbsp;⇒&nbsp; n − 1 = 13 &nbsp;⇒&nbsp; <strong>n = 14</strong>."
-  },
-  {
-    "id": 13,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "In the arithmetic sequence (70, 66, 62, 58, ...), the order of the first negative term (a<sub>n</sub> < 0) is:",
-    "options": [
-      "17",
-      "18",
-      "19",
-      "20"
-    ],
-    "correctAnswer": 2,
-    "marks": 2,
-    "explanation": "First term a = 70, common difference d = −4.<br>Set a<sub>n</sub> < 0 &nbsp;⇒&nbsp; 70 + (n − 1)(−4) < 0 &nbsp;⇒&nbsp; 74 − 4n < 0 &nbsp;⇒&nbsp; 4n > 74 &nbsp;⇒&nbsp; n > 18.5.<br>The smallest integer is <strong>n = 19</strong> (value: a<sub>19</sub> = 70 + 18(−4) = −2)."
-  },
-  {
-    "id": 14,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "In the sequence where a = 1 and d = 3, the order of the greatest term whose value is strictly smaller than 100 is:",
-    "options": [
-      "32",
-      "33",
-      "34",
-      "35"
-    ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "We require a<sub>n</sub> < 100 &nbsp;⇒&nbsp; 1 + 3(n − 1) < 100 &nbsp;⇒&nbsp; 3n − 2 < 100 &nbsp;⇒&nbsp; 3n < 102 &nbsp;⇒&nbsp; n < 34.<br>The greatest integer strictly less than 34 is <strong>n = 33</strong> (since a<sub>33</sub> = 97 < 100, while a<sub>34</sub> = 100 which is not strictly smaller than 100)."
-  },
-  {
-    "id": 15,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "[Problem Solving] For the arithmetic sequence with d = 4 and a<sub>8</sub> = 33:<br>Find the value of a<sub>13</sub> and the order of the first term strictly greater than 500:",
-    "options": [
-      "a₁₃ = 53 , n = 125 (term value = 501)",
-      "a₁₃ = 57 , n = 126 (term value = 505)",
-      "a₁₃ = 49 , n = 124 (term value = 497)",
-      "a₁₃ = 53 , n = 126 (term value = 505)"
-    ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "General term: a<sub>n</sub> = 4n + 1.<br>(a) a<sub>13</sub> = 4(13) + 1 = 52 + 1 = <strong>53</strong>.<br>(b) a<sub>n</sub> > 500 &nbsp;⇒&nbsp; 4n + 1 > 500 &nbsp;⇒&nbsp; 4n > 499 &nbsp;⇒&nbsp; n > 124.75 &nbsp;⇒&nbsp; <strong>n = 125</strong> (value: a<sub>125</sub> = 4(125) + 1 = 501)."
-  },
-  {
-    "id": 16,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "The sum of the first 10 terms of an arithmetic sequence where first term a = 3 and last term L = 21 is:",
-    "options": [
-      "24",
-      "90",
-      "105",
-      "120"
-    ],
-    "correctAnswer": 3,
-    "marks": 2,
-    "explanation": "S<sub>n</sub> = (n / 2)(a + L)<br>⇒ S<sub>10</sub> = (10 / 2)(3 + 21) = 5 × 24 = <strong>120</strong>."
-  },
-  {
-    "id": 17,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "The sum of all consecutive integer numbers from 201 to 300 inclusive is:",
-    "options": [
-      "2505",
-      "2550",
-      "501",
-      "25050"
-    ],
-    "correctAnswer": 3,
-    "marks": 2,
-    "explanation": "Number of terms n = 300 − 201 + 1 = 100.<br>First term a = 201, last term L = 300.<br>S<sub>100</sub> = (100 / 2)(201 + 300) = 50 × 501 = <strong>25050</strong>."
-  },
-  {
-    "id": 18,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "The sum of all two-digit odd positive numbers (11 + 13 + 15 + ... + 99) is:",
-    "options": [
-      "475",
-      "2475",
-      "7254",
-      "7542"
-    ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "First term a = 11, common difference d = 2, last term L = 99.<br>Find n: 99 = 11 + 2(n − 1) &nbsp;⇒&nbsp; 88 = 2(n − 1) &nbsp;⇒&nbsp; n − 1 = 44 &nbsp;⇒&nbsp; n = 45 terms.<br>S<sub>45</sub> = (45 / 2)(11 + 99) = (45 / 2)(110) = 45 × 55 = <strong>2475</strong>."
-  },
-  {
-    "id": 19,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "In the arithmetic sequence (65, 61, 57, ...), the number of terms starting from the first term that yields the maximum sum is:",
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Stem-and-Leaf Representation",
+    "source": "Lesson 1 - Exercise 3",
+    "question": "From the opposite stem-and-leaf diagram representing marks of 20 students, find the value of the MEDIAN:\n<div class=\"stem-leaf-wrapper\">\n  <table class=\"stem-leaf-table\">\n    <thead>\n      <tr><th>Stem</th><th>Leaves</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>0</td><td>9</td></tr>\n      <tr><td>1</td><td>0 &nbsp; 2 &nbsp; 2 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5 &nbsp; 6 &nbsp; 6</td></tr>\n      <tr><td>2</td><td>0 &nbsp; 1 &nbsp; 1 &nbsp; 5 &nbsp; 7 &nbsp; 8 &nbsp; 9</td></tr>\n      <tr><td>3</td><td>1 &nbsp; 2 &nbsp; 3</td></tr>\n    </tbody>\n  </table>\n  <div class=\"stem-leaf-key\">Key: 1 | 4 = 14</div>\n</div>",
     "options": [
       "16",
       "17",
       "18",
-      "19"
+      "20"
+    ],
+    "correctAnswer": 2,
+    "explanation": "With <em>n</em> = 20 ordered values, the median is the average of the 10th and 11th values:<br>10th value = 16 (last leaf in stem 1), 11th value = 20 (first leaf in stem 2).<br>Median = (16 + 20) / 2 = <strong>18</strong>."
+  },
+  {
+    "id": 6,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Range from Stem-and-Leaf",
+    "source": "Exercise 3 - Q1",
+    "question": "From the stem-and-leaf diagram in Question 5, the RANGE of the given data set equals:\n<div class=\"stem-leaf-wrapper\">\n  <table class=\"stem-leaf-table\">\n    <thead>\n      <tr><th>Stem</th><th>Leaves</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>0</td><td>9</td></tr>\n      <tr><td>1</td><td>0 &nbsp; 2 &nbsp; 2 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5 &nbsp; 6 &nbsp; 6</td></tr>\n      <tr><td>2</td><td>0 &nbsp; 1 &nbsp; 1 &nbsp; 5 &nbsp; 7 &nbsp; 8 &nbsp; 9</td></tr>\n      <tr><td>3</td><td>1 &nbsp; 2 &nbsp; 3</td></tr>\n    </tbody>\n  </table>\n  <div class=\"stem-leaf-key\">Key: 1 | 4 = 14</div>\n</div>",
+    "options": [
+      "21",
+      "22",
+      "24",
+      "25"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Maximum value = 33, Minimum value = 9.<br>Range = Maximum − Minimum = 33 − 9 = <strong>24</strong>."
+  },
+  {
+    "id": 7,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Finding Missing Leaf m",
+    "source": "Specimen 2025",
+    "question": "The opposite data represents books in 15 school libraries. If the median for this data was 12, then the missing leaf <em>m</em> equals:\n<div class=\"stem-leaf-wrapper\">\n  <table class=\"stem-leaf-table\">\n    <thead>\n      <tr><th>Stem</th><th>Leaves</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>0</td><td>1 &nbsp; 1 &nbsp; 2 &nbsp; 3</td></tr>\n      <tr><td>1</td><td>0 &nbsp; 1 &nbsp; 1 &nbsp; <strong style=\"color:#FFD600; text-decoration:underline;\">m</strong> &nbsp; 3 &nbsp; 5</td></tr>\n      <tr><td>2</td><td>2 &nbsp; 4 &nbsp; 8</td></tr>\n      <tr><td>3</td><td>0 &nbsp; 3</td></tr>\n    </tbody>\n  </table>\n  <div class=\"stem-leaf-key\">Key: 1 | 5 = 15</div>\n</div>",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": 0,
+    "explanation": "There are 15 values, so the median is the (15 + 1)/2 = 8th ordered value.<br>Counting from smallest: 4 values in stem 0, followed by 5th (10), 6th (11), 7th (11), and 8th (10 + <em>m</em>).<br>Since median = 12: 10 + <em>m</em> = 12 ⇒ <em>m</em> = <strong>2</strong>."
+  },
+  {
+    "id": 8,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Lower Quartile Q1 of Single Data",
+    "source": "Exercise 4 - Q4",
+    "question": "The lower quartile <em>Q</em><sub>1</sub> of the set of ungrouped values: 7 , 4 , 3 , 11 , 9 , 8 , 2 is equal to:",
+    "options": [
+      "7",
+      "3",
+      "9",
+      "3.5"
     ],
     "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "First term a = 65, common difference d = −4.<br>To obtain the maximum sum, sum all terms that are strictly positive (a<sub>n</sub> > 0):<br>65 + (n − 1)(−4) > 0 &nbsp;⇒&nbsp; 69 − 4n > 0 &nbsp;⇒&nbsp; 4n < 69 &nbsp;⇒&nbsp; n < 17.25 &nbsp;⇒&nbsp; <strong>n = 17</strong>.<br>(Notice a<sub>17</sub> = 65 − 16(4) = 1 > 0, while a<sub>18</sub> = −3 < 0 which decreases the sum)."
+    "explanation": "Sort ascendingly: 2, 3, 4, 7, 8, 9, 11 (<em>n</em> = 7).<br>Order of <em>Q</em><sub>1</sub> = (7 + 1) / 4 = 2nd value (median of lower half {2, 3, 4}) = <strong>3</strong>."
+  },
+  {
+    "id": 9,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Order of Quartiles Formula",
+    "source": "Test on Unit Two",
+    "question": "If the order of the first quartile <em>Q</em><sub>1</sub> of a set of single ungrouped values is 5.75, then the total number of values <em>n</em> in this set equals:",
+    "options": [
+      "23",
+      "22",
+      "24",
+      "21"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Order of <em>Q</em><sub>1</sub> = (<em>n</em> + 1) / 4 = 5.75<br>⇒ <em>n</em> + 1 = 4 × 5.75 = 23 ⇒ <em>n</em> = 23 − 1 = <strong>22</strong>."
+  },
+  {
+    "id": 10,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Semi-Interquartile Relation",
+    "source": "Exercise 4 - Lesson 2",
+    "question": "If the semi-interquartile range of a data set is 9.5 and the lower quartile <em>Q</em><sub>1</sub> = 31, then the upper quartile <em>Q</em><sub>3</sub> equals:",
+    "options": [
+      "21.5",
+      "40.5",
+      "50",
+      "59"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Semi-interquartile range = (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) / 2 = 9.5<br>⇒ <em>Q</em><sub>3</sub> − 31 = 2 × 9.5 = 19 ⇒ <em>Q</em><sub>3</sub> = 31 + 19 = <strong>50</strong>."
+  },
+  {
+    "id": 11,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Interquartile Range Relation",
+    "source": "Exercise 4 - Problem 16",
+    "question": "If the semi-interquartile range of a set of values is 9, then the interquartile range (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) equals:",
+    "options": [
+      "9",
+      "4.5",
+      "18",
+      "5"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Interquartile range (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) = 2 × (semi-interquartile range) = 2 × 9 = <strong>18</strong>."
+  },
+  {
+    "id": 12,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Algebraic Properties of Quartiles",
+    "source": "Lesson 2 - Problem 27",
+    "question": "If <em>Q</em><sub>3</sub> + <em>Q</em><sub>1</sub> = 35 and (<em>Q</em><sub>3</sub>)<sup>2</sup> − (<em>Q</em><sub>1</sub>)<sup>2</sup> = 280, then the semi-interquartile range of the data set equals:",
+    "options": [
+      "245",
+      "140",
+      "8",
+      "4"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Factor difference of two squares: (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>)(<em>Q</em><sub>3</sub> + <em>Q</em><sub>1</sub>) = 280<br>⇒ 35(<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) = 280 ⇒ <em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub> = 8.<br>Semi-interquartile range = (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) / 2 = 8 / 2 = <strong>4</strong>."
+  },
+  {
+    "id": 13,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Box-and-Whisker Plot Analysis",
+    "source": "Unit 2 - Exercise 4",
+    "question": "In the opposite box-and-whisker plot, if the semi-interquartile range equals 5, then the value of upper quartile <em>A</em> equals:\n<div class=\"diagram-container\">\n  <svg viewBox=\"0 0 460 125\" class=\"exam-diagram\" style=\"max-width: 440px; width: 100%;\">\n    <!-- Axis Line -->\n    <line x1=\"25\" y1=\"90\" x2=\"435\" y2=\"90\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <!-- Whiskers Horizontal -->\n    <line x1=\"55\" y1=\"48\" x2=\"100\" y2=\"48\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" />\n    <line x1=\"345\" y1=\"48\" x2=\"405\" y2=\"48\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" />\n    <!-- Min & Max Whisker Caps -->\n    <line x1=\"55\" y1=\"32\" x2=\"55\" y2=\"64\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" />\n    <line x1=\"405\" y1=\"32\" x2=\"405\" y2=\"64\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" />\n    <!-- IQR Box (from Q1=4 to Q3=A) -->\n    <rect x=\"100\" y=\"25\" width=\"245\" height=\"46\" rx=\"4\" fill=\"rgba(108, 99, 255, 0.25)\" stroke=\"#6C63FF\" stroke-width=\"2.5\" />\n    <!-- Median Line at x=165 (value 7) -->\n    <line x1=\"165\" y1=\"25\" x2=\"165\" y2=\"71\" stroke=\"#FFD600\" stroke-width=\"3\" />\n    <!-- Tick Marks -->\n    <line x1=\"55\" y1=\"84\" x2=\"55\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <line x1=\"100\" y1=\"84\" x2=\"100\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <line x1=\"165\" y1=\"84\" x2=\"165\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <line x1=\"345\" y1=\"84\" x2=\"345\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <line x1=\"405\" y1=\"84\" x2=\"405\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <!-- Tick Labels -->\n    <text x=\"55\" y=\"114\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\">2</text>\n    <text x=\"100\" y=\"114\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\">4</text>\n    <text x=\"165\" y=\"114\" fill=\"#FFD600\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">7</text>\n    <text x=\"345\" y=\"114\" fill=\"#FF6584\" font-family=\"Poppins, sans-serif\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">A</text>\n    <text x=\"405\" y=\"114\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\">16</text>\n  </svg>\n</div>",
+    "options": [
+      "9",
+      "12",
+      "14",
+      "15"
+    ],
+    "correctAnswer": 2,
+    "explanation": "From the box plot, <em>Q</em><sub>1</sub> = 4 and <em>Q</em><sub>3</sub> = <em>A</em>.<br>Semi-interquartile range = (<em>A</em> − 4) / 2 = 5 ⇒ <em>A</em> − 4 = 10 ⇒ <em>A</em> = <strong>14</strong>."
+  },
+  {
+    "id": 14,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Quartiles of Frequency Sets",
+    "source": "Exercise 5 - Lesson 3",
+    "question": "From the opposite ascending cumulative frequency table of sets (total <em>n</em> = 24), the ORDER of the first quartile <em>Q</em><sub>1</sub> is:\n<div class=\"data-table-wrapper\">\n  <table class=\"exam-data-table\">\n    <thead>\n      <tr>\n        <th>Upper Boundaries</th>\n        <th>Ascending Cumulative Freq.</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td>Less than 4</td><td>0</td></tr>\n      <tr><td>Less than 8</td><td>2</td></tr>\n      <tr><td>Less than 12</td><td>6</td></tr>\n      <tr><td>Less than 16</td><td>14</td></tr>\n      <tr><td>Less than 20</td><td>20</td></tr>\n      <tr><td>Less than 24</td><td>24</td></tr>\n    </tbody>\n  </table>\n</div>",
+    "options": [
+      "6.45",
+      "7",
+      "6",
+      "4"
+    ],
+    "correctAnswer": 2,
+    "explanation": "For grouped frequency tables, the order of the first quartile <em>Q</em><sub>1</sub> = <em>n</em> / 4 = 24 / 4 = <strong>6</strong>."
+  },
+  {
+    "id": 15,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Random Variable Classification",
+    "source": "Exercise 10 - Unit 4",
+    "question": "All the following practical statistical variables express a discrete random variable EXCEPT:",
+    "options": [
+      "Stock counts",
+      "Telephone calls",
+      "Highway accidents",
+      "Player height"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Stock counts, telephone calls, and highway accidents take countable whole-number values (discrete). <strong>Player height</strong> is measured over a continuous real interval."
+  },
+  {
+    "id": 16,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Range of Random Variable",
+    "source": "Exercise 10 - Q4",
+    "question": "If a coin is tossed two consecutive times and <em>X</em> is the random variable representing the number of heads, then the range of <em>X</em> is:",
+    "options": [
+      "{ 1 , 2 }",
+      "{ 0 , 1 , 2 }",
+      "{ 1 }",
+      "{ 2 }"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Possible outcomes are {HH, HT, TH, TT}. Number of heads can be 0, 1, or 2.<br>So range of <em>X</em> = <strong>{ 0 , 1 , 2 }</strong>."
+  },
+  {
+    "id": 17,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Discrete Probability Distribution",
+    "source": "1st Session 2023",
+    "question": "If <em>X</em> is a discrete random variable whose probability distribution is given in the opposite table, then the value of constant <em>a</em> equals:\n<div class=\"data-table-wrapper\">\n  <table class=\"exam-data-table\">\n    <tbody>\n      <tr><th><em>X<sub>r</sub></em></th><td>1</td><td>2</td><td>4</td><td>6</td></tr>\n      <tr><th><em>f</em>(<em>X<sub>r</sub></em>)</th><td>0.2</td><td><strong style=\"color:#FFD600;\"><em>a</em></strong></td><td>0.4</td><td>0.1</td></tr>\n    </tbody>\n  </table>\n</div>",
+    "options": [
+      "0.3",
+      "0.5",
+      "0.6",
+      "0.7"
+    ],
+    "correctAnswer": 0,
+    "explanation": "In any probability distribution, &sum;<em>f</em>(<em>X<sub>r</sub></em>) = 1:<br>0.2 + <em>a</em> + 0.4 + 0.1 = 1 ⇒ 0.7 + <em>a</em> = 1 ⇒ <em>a</em> = <strong>0.3</strong>."
+  },
+  {
+    "id": 18,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Coefficient of Variation (C.V.)",
+    "source": "2nd Session 2023",
+    "question": "If the mean (<em>&mu;</em>) of a random variable is equal to 100, and its variance (<em>&sigma;</em><sup>2</sup>) equals 16, then its coefficient of variation equals:",
+    "options": [
+      "4%",
+      "16%",
+      "32%",
+      "64%"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Standard deviation <em>&sigma;</em> = &radic;16 = 4.<br>Coefficient of variation = (<em>&sigma;</em> / |<em>&mu;</em>|) × 100% = (4 / 100) × 100% = <strong>4%</strong>."
+  },
+  {
+    "id": 19,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Mathematical Expectation",
+    "source": "2nd Session 2023",
+    "question": "If <em>X</em> is a discrete random variable whose probability distribution is shown in the opposite table, then its mathematical expectation (<em>&mu;</em>) equals:\n<div class=\"data-table-wrapper\">\n  <table class=\"exam-data-table\">\n    <tbody>\n      <tr><th><em>X<sub>r</sub></em></th><td>−1</td><td>0</td><td>2</td></tr>\n      <tr><th><em>f</em>(<em>X<sub>r</sub></em>)</th><td>1 / 6</td><td>1 / 3</td><td>1 / 2</td></tr>\n    </tbody>\n  </table>\n</div>",
+    "options": [
+      "1 / 6",
+      "1 / 2",
+      "2 / 3",
+      "5 / 6"
+    ],
+    "correctAnswer": 3,
+    "explanation": "<em>&mu;</em> = &sum;<em>X<sub>r</sub></em> &middot; <em>f</em>(<em>X<sub>r</sub></em>) = (−1)(1/6) + (0)(1/3) + (2)(1/2) = −1/6 + 0 + 1 = <strong>5 / 6</strong>."
   },
   {
     "id": 20,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "[Problem Solving] For the arithmetic sequence: (90, 84, 78, ...)<br>Calculate the sum of the first 20 terms (S<sub>20</sub>), and the partial sum from the 10th term to the 20th term (a<sub>10</sub> + a<sub>11</sub> + ... + a<sub>20</sub>):",
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Bernoulli Experiment Law",
+    "source": "Exercise 11 - Q1",
+    "question": "If the probability of success in a random experiment equals 0.35, then the probability of failure in this experiment equals:",
     "options": [
-      "S₂₀ = 660 , Partial Sum = 66",
-      "S₂₀ = 720 , Partial Sum = 72",
-      "S₂₀ = 660 , Partial Sum = 114",
-      "S₂₀ = 594 , Partial Sum = 66"
+      "0.45",
+      "0.55",
+      "0.65",
+      "0.75"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Probability of failure = 1 − Probability of success = 1 − 0.35 = <strong>0.65</strong>."
+  },
+  {
+    "id": 21,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Geometric Probability Law",
+    "source": "Exercise 11 - Lesson 2",
+    "question": "If <em>X</em> follows a geometric distribution where <em>X</em> &sim; <em>G</em>(0.2), then the probability that the first success occurs on the 3rd trial <em>P</em>(<em>X</em> = 3) is:",
+    "options": [
+      "16 / 125",
+      "4 / 125",
+      "16 / 625",
+      "32 / 125"
     ],
     "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "First term a = 90, common difference d = −6.<br>(a) S<sub>20</sub> = (20 / 2)[2(90) + 19(−6)] = 10[180 − 114] = 10 × 66 = <strong>660</strong>.<br>(b) Partial sum from 10th to 20th term has (20 − 10 + 1) = 11 terms.<br>a<sub>10</sub> = 90 + 9(−6) = 36, and a<sub>20</sub> = 90 + 19(−6) = −24.<br>Sum = (11 / 2)(36 + (−24)) = (11 / 2)(12) = <strong>66</strong>.<br>(Alternatively: S<sub>20</sub> − S<sub>9</sub> = 660 − 594 = 66)."
+    "explanation": "Given <em>S</em> = 0.2 = 1/5, so <em>F</em> = 1 − 0.2 = 0.8 = 4/5.<br><em>P</em>(<em>X</em> = 3) = <em>F</em><sup>2</sup> &middot; <em>S</em> = (4/5)<sup>2</sup> &middot; (1/5) = (16/25)(1/5) = <strong>16 / 125</strong>."
+  },
+  {
+    "id": 22,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Expectation of Geometric X~G(S)",
+    "source": "Lesson 2 - Problem 11",
+    "question": "The mathematical expectation (average) of a geometric distribution whose probability of success in each trial is <em>S</em> = 0.4 equals:",
+    "options": [
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "correctAnswer": 0,
+    "explanation": "For a geometric distribution <em>X</em> &sim; <em>G</em>(<em>S</em>), the expectation <em>&mu;</em> = 1 / <em>S</em> = 1 / 0.4 = <strong>2.5</strong>."
+  },
+  {
+    "id": 23,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Binomial Probability Law",
+    "source": "Unit 4 - Exercise 11",
+    "question": "If <em>X</em> follows a binomial distribution where <em>X</em> &sim; <em>B</em>(5 , 2/3), then the probability of getting exactly 4 successes <em>P</em>(<em>X</em> = 4) equals:",
+    "options": [
+      "80 / 81",
+      "10 / 243",
+      "80 / 243",
+      "16 / 243"
+    ],
+    "correctAnswer": 2,
+    "explanation": "<em>P</em>(<em>X</em> = 4) = <sup>5</sup>C<sub>4</sub> &middot; (2/3)<sup>4</sup> &middot; (1/3)<sup>1</sup> = 5 × (16/81) × (1/3) = <strong>80 / 243</strong>."
+  },
+  {
+    "id": 24,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Binomial Expectation mu = n * S",
+    "source": "Problem 24 - Lesson 2",
+    "question": "If <em>X</em> is a binomial random variable such that <em>X</em> &sim; <em>B</em>(<em>n</em> , 0.4) and its mathematical expectation equals 8, then the number of trials <em>n</em> equals:",
+    "options": [
+      "10",
+      "20",
+      "40",
+      "60"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For a binomial distribution, <em>&mu;</em> = <em>n</em> &middot; <em>S</em> ⇒ 8 = <em>n</em> × 0.4 ⇒ <em>n</em> = 8 / 0.4 = <strong>20</strong>."
+  },
+  {
+    "id": 25,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Continuous Density Function",
+    "source": "2nd Session 2024",
+    "question": "If the continuous random variable <em>X</em> has the p.d.f. <em>f</em>(<em>x</em>) = <em>kx</em> for 2 &le; <em>X</em> &le; 4 (and 0 otherwise) as shown opposite, then constant <em>k</em> equals:\n<div class=\"diagram-container\">\n  <svg viewBox=\"0 0 380 175\" class=\"exam-diagram\" style=\"max-width: 380px; width: 100%;\">\n    <defs>\n      <marker id=\"arrowAxis\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n        <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#cbd5e1\" />\n      </marker>\n    </defs>\n    <!-- Shaded Region Area = 1 (x=140 -> 260, height f(2)=110->95, f(4)=110->55) -->\n    <polygon points=\"140,135 140,95 260,55 260,135\" fill=\"rgba(0, 200, 83, 0.22)\" stroke=\"#00E676\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" />\n    <!-- Axes -->\n    <line x1=\"45\" y1=\"145\" x2=\"45\" y2=\"18\" stroke=\"#cbd5e1\" stroke-width=\"2\" marker-end=\"url(#arrowAxis)\" />\n    <line x1=\"30\" y1=\"135\" x2=\"345\" y2=\"135\" stroke=\"#cbd5e1\" stroke-width=\"2\" marker-end=\"url(#arrowAxis)\" />\n    <!-- Line f(x) = kx -->\n    <line x1=\"90\" y1=\"112\" x2=\"295\" y2=\"43\" stroke=\"#FFD600\" stroke-width=\"3\" />\n    <!-- Vertical Dashed Boundary Lines at x=2 and x=4 -->\n    <line x1=\"140\" y1=\"95\" x2=\"140\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"2\" />\n    <line x1=\"260\" y1=\"55\" x2=\"260\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"2\" />\n    <!-- Labels -->\n    <text x=\"58\" y=\"25\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"13\" font-weight=\"600\">f(x)</text>\n    <text x=\"348\" y=\"130\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"13\" font-weight=\"600\">x</text>\n    <text x=\"200\" y=\"54\" fill=\"#FFD600\" font-family=\"Poppins, sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" transform=\"rotate(-18 200 54)\">f(x) = k x</text>\n    <text x=\"200\" y=\"110\" fill=\"#00E676\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Area = 1</text>\n    <text x=\"140\" y=\"155\" fill=\"#ffffff\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">2</text>\n    <text x=\"260\" y=\"155\" fill=\"#ffffff\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">4</text>\n  </svg>\n</div>",
+    "options": [
+      "1 / 6",
+      "1 / 3",
+      "1 / 2",
+      "3 / 4"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Total area under <em>f</em>(<em>x</em>) from 2 to 4 equals 1 (trapezoid with parallel sides <em>f</em>(2) = 2<em>k</em> and <em>f</em>(4) = 4<em>k</em>, height = 4 − 2 = 2):<br>Area = [ (2<em>k</em> + 4<em>k</em>) / 2 ] × 2 = 6<em>k</em> = 1 ⇒ <em>k</em> = <strong>1 / 6</strong>."
   }
 ];
 
-    const TOTAL_EXAM_TIME_SECONDS = 60 * 60; // 60 minutes = 1 Hour
+    const TOTAL_EXAM_TIME_SECONDS = 90 * 60; // 90 minutes = 5400s
     const CLOUD_DB_URL = 'https://kvdb.io/GvjcdMkHLaYt5Q96PYXJRQ/results';
 
     const state = {
@@ -1060,13 +1411,14 @@
       userAnswers: {},
       timeRemaining: TOTAL_EXAM_TIME_SECONDS,
       timerInterval: null,
-      isSubmitted: false
+      isSubmitted: false,
+      calculatedResults: null
     };
 
-    // DOM Elements
     const screenStart = document.getElementById('screen-start');
     const screenExam = document.getElementById('screen-exam');
     const screenResults = document.getElementById('screen-results');
+    const screenReview = document.getElementById('screen-review');
 
     const studentNameInput = document.getElementById('studentNameInput');
     const btnStartExam = document.getElementById('btnStartExam');
@@ -1076,6 +1428,7 @@
 
     const questionText = document.getElementById('questionText');
     const sectionPill = document.getElementById('sectionPill');
+    const sourcePill = document.getElementById('sourcePill');
     const optionsContainer = document.getElementById('optionsContainer');
     const questionNavGrid = document.getElementById('questionNavGrid');
     const currentQNum = document.getElementById('currentQNum');
@@ -1091,18 +1444,22 @@
     const modalTimeExpired = document.getElementById('modalTimeExpired');
     const loadingModal = document.getElementById('loadingModal');
 
-    // Init
     totalQNum.textContent = EXAM_QUESTIONS.length;
     buildNavGrid();
 
-    // Event Listeners
     btnStartExam.addEventListener('click', handleStartExam);
     studentNameInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') handleStartExam();
     });
 
     btnPrevQ.addEventListener('click', () => navigateQuestion(state.currentIndex - 1));
-    btnNextQ.addEventListener('click', () => navigateQuestion(state.currentIndex + 1));
+    btnNextQ.addEventListener('click', () => {
+      if (state.currentIndex === EXAM_QUESTIONS.length - 1) {
+        promptSubmitExam();
+      } else {
+        navigateQuestion(state.currentIndex + 1);
+      }
+    });
 
     btnSubmitExam.addEventListener('click', promptSubmitExam);
     btnCancelSubmit.addEventListener('click', () => modalConfirmSubmit.classList.remove('active'));
@@ -1112,7 +1469,7 @@
     });
 
     function showScreen(screenId) {
-      [screenStart, screenExam, screenResults].forEach(s => s.classList.remove('active'));
+      [screenStart, screenExam, screenResults, screenReview].forEach(s => s.classList.remove('active'));
       const target = document.getElementById(screenId);
       if (target) target.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1123,9 +1480,16 @@
       if (!name) {
         studentNameInput.focus();
         studentNameInput.style.borderColor = '#FF1744';
+        showToast('Please enter your full name first.');
         return;
       }
       state.studentName = name;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.isSubmitted = false;
+      state.calculatedResults = null;
+      examTimer.classList.remove('warning');
+
       showScreen('screen-exam');
       startTimer();
       renderCurrentQuestion();
@@ -1152,18 +1516,17 @@
     function renderCurrentQuestion() {
       const q = EXAM_QUESTIONS[state.currentIndex];
       currentQNum.textContent = state.currentIndex + 1;
-      sectionPill.textContent = q.section || 'Concept (1): Arithmetic Sequences';
+      sectionPill.textContent = q.section || 'Statistics';
+      sourcePill.textContent = (q.topic ? q.topic + ' • ' : '') + (q.source || '');
       questionText.innerHTML = q.question;
 
-      // Update Prev / Next buttons
       btnPrevQ.style.visibility = state.currentIndex === 0 ? 'hidden' : 'visible';
       if (state.currentIndex === EXAM_QUESTIONS.length - 1) {
-        btnNextQ.innerHTML = '<span>Review & Submit</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        btnNextQ.innerHTML = '<span>Finish &amp; Submit</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       } else {
         btnNextQ.innerHTML = '<span>Next</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
       }
 
-      // Populate options
       optionsContainer.innerHTML = '';
       const letters = ['A', 'B', 'C', 'D'];
       q.options.forEach((optText, optIdx) => {
@@ -1177,7 +1540,6 @@
         optionsContainer.appendChild(card);
       });
 
-      // Update Navigation Grid
       EXAM_QUESTIONS.forEach((item, idx) => {
         const pill = document.getElementById('nav-pill-' + idx);
         if (!pill) return;
@@ -1186,9 +1548,8 @@
         if (idx === state.currentIndex) pill.classList.add('current');
       });
 
-      // Progress bar
       const answeredCount = Object.keys(state.userAnswers).length;
-      const pct = Math.max(5, (answeredCount / EXAM_QUESTIONS.length) * 100);
+      const pct = Math.max(4, (answeredCount / EXAM_QUESTIONS.length) * 100);
       examProgressFill.style.width = pct + '%';
     }
 
@@ -1217,7 +1578,7 @@
       const secs = state.timeRemaining % 60;
       timerText.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
-      if (state.timeRemaining <= 300) { // 5 minutes warning
+      if (state.timeRemaining <= 300) {
         examTimer.classList.add('warning');
       }
     }
@@ -1243,7 +1604,6 @@
 
       loadingModal.classList.add('active');
 
-      // Calculate score (40 marks total: each question is 2 marks)
       let correctCount = 0;
       const formattedAnswers = EXAM_QUESTIONS.map(q => {
         const studentAns = state.userAnswers[q.id];
@@ -1257,10 +1617,8 @@
         };
       });
 
-      const totalMarks = EXAM_QUESTIONS.length * 2; // 40
-      const earnedScore = correctCount * 2; // 0 to 40
-      const percentage = Math.round((earnedScore / totalMarks) * 100);
-
+      const total = EXAM_QUESTIONS.length; // 25 marks (1 mark each)
+      const percentage = Math.round((correctCount / total) * 100);
       const timeSpentSec = TOTAL_EXAM_TIME_SECONDS - Math.max(0, state.timeRemaining);
       const timeMin = Math.floor(timeSpentSec / 60);
       const timeSec = timeSpentSec % 60;
@@ -1269,20 +1627,21 @@
       const payload = {
         id: Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
         studentName: state.studentName,
-        score: earnedScore,
-        total: totalMarks,
+        score: correctCount,
+        total: total,
         percentage: percentage,
         timeTaken: formattedTimeTaken,
         answers: formattedAnswers,
         timestamp: new Date().toISOString()
       };
 
-      // Backup locally
+      state.calculatedResults = payload;
+
       try {
-        localStorage.setItem('senior2_math_exam_result', JSON.stringify(payload));
+        localStorage.setItem('statistics_exam_results', JSON.stringify(payload));
       } catch (e) {}
 
-      // Cloud database save (Cache-busted, clean Simple Request)
+      // Cloud database save (Cache-busted, clean CORS)
       try {
         let existing = [];
         try {
@@ -1296,32 +1655,221 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(existing)
         });
-        console.log('Results saved successfully to Cloud DB');
       } catch (e) {
-        console.warn('Cloud storage sync:', e);
+        console.warn('Cloud storage sync error:', e);
       }
 
-      // Display student confirmation screen (Without showing score / wrong answers!)
       setTimeout(() => {
         loadingModal.classList.remove('active');
-        displayConfirmation(payload);
-      }, 700);
+        displayResults(payload);
+      }, 650);
     }
 
-    function displayConfirmation(data) {
+    function displayResults(data) {
       showScreen('screen-results');
+
       document.getElementById('results-student-name').textContent = data.studentName;
+      document.getElementById('stat-correct-count').textContent = data.score;
+      document.getElementById('stat-incorrect-count').textContent = data.total - data.score;
       document.getElementById('stat-time-taken').textContent = data.timeTaken;
+      document.getElementById('stat-accuracy').textContent = `${data.percentage}%`;
+      document.getElementById('result-score-fraction').textContent = `${data.score} / ${data.total}`;
+
+      animateScore(data.percentage);
+
+      const gradeBadge = document.getElementById('result-grade-badge');
+      gradeBadge.className = 'grade-badge';
+      if (data.percentage >= 90) {
+        gradeBadge.textContent = 'Excellent 🌟';
+        gradeBadge.classList.add('grade-excellent');
+      } else if (data.percentage >= 75) {
+        gradeBadge.textContent = 'Very Good 🎖️';
+        gradeBadge.classList.add('grade-very-good');
+      } else if (data.percentage >= 60) {
+        gradeBadge.textContent = 'Good 👍';
+        gradeBadge.classList.add('grade-good');
+      } else if (data.percentage >= 50) {
+        gradeBadge.textContent = 'Pass ✔️';
+        gradeBadge.classList.add('grade-pass');
+      } else {
+        gradeBadge.textContent = 'Needs Improvement ❌';
+        gradeBadge.classList.add('grade-fail');
+      }
+
+      if (data.percentage >= 60) {
+        triggerConfetti();
+      }
     }
 
-    // Auto-save on page exit
+    function animateScore(targetPct) {
+      const circleBar = document.getElementById('score-circle-bar');
+      const pctText = document.getElementById('result-percentage');
+      const circumference = 439.8;
+      const offset = circumference - (targetPct / 100) * circumference;
+
+      circleBar.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => {
+        circleBar.style.strokeDashoffset = offset;
+      });
+
+      let current = 0;
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        current = Math.round(progress * targetPct);
+        pctText.textContent = current + '%';
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function showReviewScreen() {
+      if (!state.calculatedResults) return;
+      showScreen('screen-review');
+      document.getElementById('reviewSubtitle').textContent =
+        `${state.calculatedResults.studentName} • Score: ${state.calculatedResults.score} / ${state.calculatedResults.total} (${state.calculatedResults.percentage}%)`;
+
+      const listContainer = document.getElementById('reviewQuestionsList');
+      listContainer.innerHTML = '';
+
+      const answersMap = {};
+      state.calculatedResults.answers.forEach(a => { answersMap[a.questionId] = a; });
+
+      EXAM_QUESTIONS.forEach((q, idx) => {
+        const ansObj = answersMap[q.id];
+        const studentAns = ansObj ? ansObj.studentAnswer : null;
+        const isAnswered = studentAns !== null && studentAns !== undefined;
+        const isCorrect = ansObj ? !!ansObj.isCorrect : false;
+
+        let tagClass = 'unanswered';
+        let tagText = 'Not Answered';
+        if (isAnswered) {
+          tagClass = isCorrect ? 'correct' : 'incorrect';
+          tagText = isCorrect ? 'Correct ✓ (+1)' : 'Wrong ✗ (0)';
+        }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        let optionsHtml = '';
+        q.options.forEach((optText, optIdx) => {
+          let optClass = '';
+          let badge = '';
+          if (optIdx === q.correctAnswer) {
+            optClass = 'correct-choice';
+            badge = '<span style="color: #00E676; font-weight: 700;">✓ Correct Answer</span>';
+          } else if (optIdx === studentAns && !isCorrect) {
+            optClass = 'wrong-choice';
+            badge = '<span style="color: #FF5252; font-weight: 700;">✗ Your Answer</span>';
+          }
+
+          optionsHtml += `
+            <div class="review-option ${optClass}">
+              <span><strong>${letters[optIdx]}.</strong> ${optText}</span>
+              ${badge}
+            </div>
+          `;
+        });
+
+        const item = document.createElement('div');
+        item.className = 'review-item';
+        item.innerHTML = `
+          <div class="review-item-header">
+            <span class="review-q-num">Question ${idx + 1} <span style="color:var(--text-muted); font-weight:500; font-size:0.85rem;">(${q.source})</span></span>
+            <span class="review-status-tag ${tagClass}">${tagText}</span>
+          </div>
+          <div class="review-question-text">${q.question}</div>
+          <div class="review-options">${optionsHtml}</div>
+          <div class="review-explanation"><strong>Model Explanation:</strong><br>${q.explanation}</div>
+        `;
+        listContainer.appendChild(item);
+      });
+    }
+
+    function retakeExam() {
+      if (confirm('Are you ready to restart the exam? Your timer will reset to 90 minutes.')) {
+        handleStartExam();
+      }
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#6C63FF', '#FF6584', '#00C853', '#FFD600', '#00E5FF', '#FFFFFF'];
+      const particles = [];
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+          y: canvas.height * 0.4 + (Math.random() - 0.5) * 100,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 14,
+          vy: Math.random() * -12 - 4,
+          gravity: 0.35,
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          opacity: 1
+        });
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = 0;
+        particles.forEach(p => {
+          if (p.opacity > 0) {
+            active++;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.rotation += p.rotationSpeed;
+            p.opacity -= 0.007;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.4);
+            ctx.restore();
+          }
+        });
+        if (active > 0) requestAnimationFrame(render);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      render();
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
     window.addEventListener('beforeunload', (e) => {
       if (!state.isSubmitted && state.studentName && Object.keys(state.userAnswers).length > 0) {
         e.preventDefault();
         e.returnValue = '';
       }
     });
-
   </script>
 </body>
 </html>

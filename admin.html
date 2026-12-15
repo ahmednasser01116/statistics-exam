@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Admin Dashboard | Senior 2 Mathematics Exam - Eng Mahmoud Eltanboly</title>
+  <title>Admin Dashboard | Statistics Exam - Eng Mohamed Mesbah</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,6 @@
     :root {
       --bg-dark: #0b091a;
       --bg-surface: #141128;
-      --bg-card: rgba(255, 255, 255, 0.04);
       --card-border: rgba(255, 255, 255, 0.08);
       --accent: #6C63FF;
       --accent-hover: #584ef5;
@@ -26,6 +25,7 @@
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
+      --radius-full: 9999px;
     }
 
     *, *::before, *::after {
@@ -45,7 +45,6 @@
       flex-direction: column;
     }
 
-    /* Login Screen */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -66,7 +65,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
-    /* Dashboard Layout */
     #dashboardScreen {
       display: none;
       flex-direction: column;
@@ -74,13 +72,15 @@
     }
 
     .header-bar {
-      background: rgba(20, 17, 40, 0.85);
+      background: rgba(20, 17, 40, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--card-border);
       padding: 1rem 1.75rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -94,48 +94,25 @@
       flex: 1;
     }
 
-    /* Stats Overview Cards */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1.25rem;
       margin-bottom: 2rem;
     }
-    @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 500px) {
-      .stats-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .stats-grid { grid-template-columns: 1fr; } }
 
     .stat-card {
       background: var(--bg-surface);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-md);
       padding: 1.25rem 1.5rem;
-      position: relative;
-      overflow: hidden;
     }
-    .stat-card-title {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    .stat-card-val {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.1;
-    }
-    .stat-card-sub {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      margin-top: 0.35rem;
-    }
+    .stat-card-title { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 0.5rem; }
+    .stat-card-val { font-size: 1.85rem; font-weight: 800; color: #fff; line-height: 1.1; }
+    .stat-card-sub { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem; }
 
-    /* Table & Controls */
     .controls-bar {
       display: flex;
       justify-content: space-between;
@@ -145,7 +122,7 @@
       flex-wrap: wrap;
     }
 
-    .search-input {
+    .search-input, .filter-select {
       font-family: inherit;
       font-size: 0.95rem;
       background: rgba(255, 255, 255, 0.05);
@@ -154,11 +131,10 @@
       padding: 0.65rem 1rem;
       color: #fff;
       outline: none;
-      min-width: 260px;
     }
-    .search-input:focus {
-      border-color: var(--accent);
-    }
+    .search-input { min-width: 240px; }
+    .filter-select option { background: #141128; color: #fff; }
+    .search-input:focus, .filter-select:focus { border-color: var(--accent); }
 
     .btn {
       display: inline-flex;
@@ -181,24 +157,20 @@
     .btn-danger { background: rgba(255, 23, 68, 0.15); border: 1px solid rgba(255, 23, 68, 0.4); color: #ff5252; }
     .btn-danger:hover { background: rgba(255, 23, 68, 0.25); }
 
-    /* Results Table */
     .table-card {
       background: var(--bg-surface);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
-    .table-wrapper {
-      width: 100%;
-      overflow-x: auto;
-    }
-    table {
+    .table-wrapper { width: 100%; overflow-x: auto; }
+    table.results-table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
       font-size: 0.92rem;
     }
-    th {
+    table.results-table th {
       background: rgba(255, 255, 255, 0.02);
       padding: 1rem 1.25rem;
       color: var(--text-muted);
@@ -207,15 +179,13 @@
       text-transform: uppercase;
       border-bottom: 1px solid var(--card-border);
     }
-    td {
+    table.results-table td {
       padding: 1rem 1.25rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       color: var(--text-main);
       vertical-align: middle;
     }
-    tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
+    table.results-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
 
     .badge {
       display: inline-flex;
@@ -231,7 +201,6 @@
     .badge-pass      { background: rgba(255, 214, 0, 0.15); color: #ffd600; border: 1px solid rgba(255, 214, 0, 0.35); }
     .badge-fail      { background: rgba(255, 23, 68, 0.15); color: #ff5252; border: 1px solid rgba(255, 23, 68, 0.35); }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -251,9 +220,9 @@
       background: #161331;
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: var(--radius-lg);
-      max-width: 750px;
+      max-width: 780px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       display: flex;
       flex-direction: column;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
@@ -270,6 +239,97 @@
       overflow-y: auto;
       flex: 1;
     }
+
+    
+    /* Embedded Diagram & Table Styles */
+    .diagram-container {
+      margin: 1.15rem 0;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .exam-diagram {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.28));
+    }
+    .data-table-wrapper {
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .exam-data-table {
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(108, 99, 255, 0.38);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.95rem;
+      min-width: 280px;
+    }
+    .exam-data-table th, .exam-data-table td {
+      padding: 0.55rem 0.95rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .exam-data-table th {
+      background: rgba(108, 99, 255, 0.25);
+      color: #FFD600;
+      font-weight: 700;
+    }
+    .exam-data-table td {
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .stem-leaf-wrapper {
+      margin: 1.1rem auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .stem-leaf-table {
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 101, 132, 0.4);
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 240px;
+    }
+    .stem-leaf-table th {
+      background: rgba(255, 101, 132, 0.25);
+      color: #FF8BA7;
+      padding: 0.5rem 1.2rem;
+      border-bottom: 2px solid rgba(255, 101, 132, 0.4);
+      font-weight: 700;
+    }
+    .stem-leaf-table td {
+      padding: 0.45rem 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    .stem-leaf-table td:first-child {
+      border-right: 2px solid rgba(255, 255, 255, 0.25);
+      font-weight: 700;
+      color: #FFD600;
+      text-align: right;
+    }
+    .stem-leaf-table td:last-child {
+      text-align: left;
+    }
+    .stem-leaf-key {
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
   </style>
 </head>
 <body>
@@ -279,8 +339,8 @@
     <div class="login-card">
       <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">👨‍🏫</div>
       <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.35rem;">Teacher Dashboard</h2>
-      <p style="color: #a5b4fc; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem;">Eng Mahmoud Eltanboly</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.75rem;">Senior 2 Pure Mathematics Exam • Chapter 2 (Algebra)</p>
+      <p style="color: #a5b4fc; font-size: 0.98rem; font-weight: 600; margin-bottom: 0.2rem;">Eng Mohamed Mesbah</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.75rem;">Statistics • General Secondary (Languages) • 25 Marks</p>
 
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div style="margin-bottom: 1.25rem; text-align: left;">
@@ -296,17 +356,16 @@
 
   <!-- DASHBOARD SCREEN -->
   <section id="dashboardScreen">
-    
-    <!-- Top Header -->
+
     <header class="header-bar">
       <div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
           <h1 style="font-size: 1.25rem; font-weight: 700; color: #fff;">Teacher Dashboard</h1>
-          <span style="font-size: 0.85rem; padding: 0.2rem 0.65rem; border-radius: 99px; background: rgba(108,99,255,0.2); color: #a5b4fc; font-weight: 600;">
-            Eng Mahmoud Eltanboly
+          <span style="font-size: 0.85rem; padding: 0.2rem 0.7rem; border-radius: 99px; background: rgba(108,99,255,0.2); color: #a5b4fc; font-weight: 600;">
+            Eng Mohamed Mesbah
           </span>
         </div>
-        <p style="font-size: 0.8rem; color: var(--text-muted);">Senior 2 • 2nd Year Baccalaureate • Concept (1): Arithmetic Sequences (40 Marks)</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Statistics (Booklet A) • Units 1, 2 &amp; 4 • 25 Questions (25 Marks)</p>
       </div>
 
       <div style="display: flex; align-items: center; gap: 0.75rem;">
@@ -319,10 +378,8 @@
       </div>
     </header>
 
-    <!-- Main Container -->
     <main class="main-content">
-      
-      <!-- Statistics Cards -->
+
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-card-title">Total Students</div>
@@ -332,24 +389,33 @@
         <div class="stat-card">
           <div class="stat-card-title">Average Score</div>
           <div id="statAvgScore" class="stat-card-val">0%</div>
-          <div id="statAvgRaw" class="stat-card-sub">0 / 40 avg mark</div>
+          <div id="statAvgRaw" class="stat-card-sub">0 / 25 avg mark</div>
         </div>
         <div class="stat-card">
           <div class="stat-card-title">Highest Score</div>
-          <div id="statHighestScore" class="stat-card-val" style="color: #00E676;">0 / 40</div>
+          <div id="statHighestScore" class="stat-card-val" style="color: #00E676;">0 / 25</div>
           <div id="statHighestPct" class="stat-card-sub">0% highest mark</div>
         </div>
         <div class="stat-card">
           <div class="stat-card-title">Lowest Score</div>
-          <div id="statLowestScore" class="stat-card-val" style="color: #FF5252;">0 / 40</div>
+          <div id="statLowestScore" class="stat-card-val" style="color: #FF5252;">0 / 25</div>
           <div id="statLowestPct" class="stat-card-sub">0% lowest mark</div>
         </div>
       </div>
 
-      <!-- Controls -->
       <div class="controls-bar">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search by student name..." oninput="renderTable()">
-        
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by student name..." oninput="renderTable()">
+          <select id="gradeFilter" class="filter-select" onchange="renderTable()">
+            <option value="ALL">All Grades</option>
+            <option value="Excellent">Excellent (90%+)</option>
+            <option value="Very Good">Very Good (75%+)</option>
+            <option value="Good">Good (60%+)</option>
+            <option value="Pass">Pass (50%+)</option>
+            <option value="Needs Improvement">Below 50%</option>
+          </select>
+        </div>
+
         <div style="display: flex; gap: 0.75rem;">
           <button class="btn btn-outline" onclick="exportCSV()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -361,19 +427,18 @@
         </div>
       </div>
 
-      <!-- Table Card -->
       <div class="table-card">
         <div class="table-wrapper">
-          <table>
+          <table class="results-table">
             <thead>
               <tr>
                 <th style="width: 50px;">#</th>
                 <th>Student Name</th>
-                <th>Score (40 M)</th>
+                <th>Score (25 M)</th>
                 <th>Percentage</th>
                 <th>Grade</th>
                 <th>Time Taken</th>
-                <th>Date & Time</th>
+                <th>Date &amp; Time</th>
                 <th style="text-align: right;">Actions</th>
               </tr>
             </thead>
@@ -398,14 +463,11 @@
       <div class="modal-header">
         <div>
           <h3 id="modalStudentName" style="color: #fff; font-size: 1.25rem;">Student Details</h3>
-          <p id="modalStudentMeta" style="color: var(--text-muted); font-size: 0.85rem;">Score: 0 / 40</p>
+          <p id="modalStudentMeta" style="color: var(--text-muted); font-size: 0.85rem;">Score: 0 / 25</p>
         </div>
         <button class="btn btn-outline" style="padding: 0.4rem 0.8rem;" onclick="closeDetailsModal()">✕ Close</button>
       </div>
-
-      <div class="modal-body" id="modalQuestionsBreakdown">
-        <!-- Questions Breakdown Populated Here -->
-      </div>
+      <div class="modal-body" id="modalQuestionsBreakdown"></div>
     </div>
   </div>
 
@@ -413,283 +475,378 @@
     const EXAM_QUESTIONS = [
   {
     "id": 1,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "If (a, 6, 2a) form an arithmetic sequence, then the value of a = ............",
+    "section": "Unit 1 • Linear Correlation and Regression Analysis",
+    "topic": "Correlation Scale Range",
+    "source": "2nd Session 2024",
+    "question": "The correlation coefficient is a relatively quantitative scale measuring how much the two variables are correlated, where <em>r</em> belongs to the interval:",
     "options": [
-      "2",
-      "3",
-      "4",
-      "6"
+      "[ 0 , 1 ]",
+      "] −1 , 1 [",
+      "[ −1 , 1 ]",
+      "[ −1 , 1 ] − {0}"
     ],
     "correctAnswer": 2,
-    "marks": 2,
-    "explanation": "In an arithmetic sequence, the middle term is the arithmetic mean of its adjacent terms:<br>6 − a = 2a − 6 &nbsp;⇒&nbsp; 3a = 12 &nbsp;⇒&nbsp; <strong>a = 4</strong>.<br>Alternatively: (a + 2a)/2 = 6 &nbsp;⇒&nbsp; 3a/2 = 6 &nbsp;⇒&nbsp; 3a = 12 &nbsp;⇒&nbsp; a = 4."
+    "explanation": "The linear correlation coefficient <em>r</em> always lies between −1 and +1 inclusive: <strong>−1 ≤ <em>r</em> ≤ 1</strong>, so it belongs to the closed interval <strong>[ −1 , 1 ]</strong>."
   },
   {
     "id": 2,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "If (6, x, 16) is an arithmetic sequence, then the arithmetic mean x = ............",
+    "section": "Unit 1 • Linear Correlation and Regression Analysis",
+    "topic": "Spearman's Rank Formula",
+    "source": "1st Session 2023",
+    "question": "When calculating Spearman's rank correlation coefficient (<em>r</em>) between two variables <em>X</em> and <em>y</em>, if &sum;<em>D</em><sup>2</sup> = 35 and <em>n</em> = 6, then <em>r</em> equals:",
     "options": [
-      "9",
-      "10",
-      "11",
-      "22"
+      "−0.5",
+      "zero",
+      "0.5",
+      "1"
     ],
-    "correctAnswer": 2,
-    "marks": 2,
-    "explanation": "The arithmetic mean of 6 and 16 is:<br>x = (6 + 16) / 2 = 22 / 2 = <strong>11</strong>."
+    "correctAnswer": 1,
+    "explanation": "Using Spearman's formula: <em>r</em> = 1 − [ 6 &sum;<em>D</em><sup>2</sup> / (<em>n</em>(<em>n</em><sup>2</sup> − 1)) ]<br>⇒ <em>r</em> = 1 − [ (6 × 35) / (6 × (36 − 1)) ] = 1 − (210 / 210) = 1 − 1 = <strong>zero</strong>."
   },
   {
     "id": 3,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "In the arithmetic sequence (a<sub>n</sub>), if a<sub>11</sub> = 3 and a<sub>12</sub> = 9, then the common difference d = ............",
+    "section": "Unit 1 • Linear Correlation and Regression Analysis",
+    "topic": "Regression Error of y on X",
+    "source": "Exercise 2 - Lesson 2",
+    "question": "If the regression line equation of <em>y</em> on <em>X</em> is <em>ŷ</em> = 0.2<em>X</em> + 3 and the table value of <em>y</em> when <em>X</em> = 5 is 4.6, then the error in the value of <em>y</em> equals:",
     "options": [
-      "3",
-      "6",
-      "9",
-      "12"
+      "4",
+      "−0.6",
+      "0.4",
+      "0.6"
     ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "The common difference d is the difference between any term and its preceding term:<br>d = a<sub>12</sub> − a<sub>11</sub> = 9 − 3 = <strong>6</strong>."
+    "correctAnswer": 3,
+    "explanation": "Predicted value at <em>X</em> = 5: <em>ŷ</em> = 0.2(5) + 3 = 1 + 3 = 4.<br>Amount of error = | Table value − Predicted value | = | 4.6 − 4 | = <strong>0.6</strong>."
   },
   {
     "id": 4,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "If (x, 6, x<sup>2</sup>) are three consecutive terms of an arithmetic sequence, then the value of x can be:",
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Measures of Dispersion",
+    "source": "School Book Exercise",
+    "question": "Each of the following statistical parameters is considered a measurement for dispersion EXCEPT:",
     "options": [
-      "3 or −4",
-      "2 or −6",
-      "4 or −3",
-      "6 or 1"
+      "The range",
+      "The median",
+      "Standard deviation",
+      "Semi-interquartile"
     ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "By definition of an arithmetic sequence:<br>6 − x = x<sup>2</sup> − 6 &nbsp;⇒&nbsp; x<sup>2</sup> + x − 12 = 0.<br>Factoring: (x + 4)(x − 3) = 0 &nbsp;⇒&nbsp; <strong>x = 3 or x = −4</strong>."
+    "correctAnswer": 1,
+    "explanation": "The range, standard deviation, and semi-interquartile range measure dispersion (spread), whereas <strong>The median</strong> is a measure of central tendency."
   },
   {
     "id": 5,
-    "section": "Section 1: Idea (1) — Sequence Definition, Common Difference (d) & Arithmetic Mean",
-    "question": "[Problem Solving] Given the arithmetic sequence: (A, 17, B, 5, ...)<br>Find the common difference d, and the values of A and B:",
-    "options": [
-      "d = −6 , A = 23 , B = 11",
-      "d = 6 , A = 11 , B = 23",
-      "d = −4 , A = 21 , B = 13",
-      "d = −6 , A = 17 , B = 11"
-    ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "Since 17, B, 5 are consecutive terms: B is the arithmetic mean of 17 and 5:<br>B = (17 + 5) / 2 = 22 / 2 = 11.<br>Common difference d = 5 − 11 = −6 (or 11 − 17 = −6).<br>First term A = 17 − d = 17 − (−6) = 23.<br>Therefore: <strong>d = −6, A = 23, B = 11</strong>."
-  },
-  {
-    "id": 6,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "If the general term of an arithmetic sequence is a<sub>n</sub> = 3n − 5, then the first term a and the common difference d are:",
-    "options": [
-      "(−2, 3)",
-      "(2, 3)",
-      "(−2, −3)",
-      "(−3, 2)"
-    ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "First term a<sub>1</sub> = 3(1) − 5 = −2.<br>Second term a<sub>2</sub> = 3(2) − 5 = 1.<br>Common difference d = a<sub>2</sub> − a<sub>1</sub> = 1 − (−2) = 3 (the coefficient of n).<br>Thus: <strong>(a, d) = (−2, 3)</strong>."
-  },
-  {
-    "id": 7,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "An arithmetic sequence has first term a<sub>1</sub> = 7 and sixth term a<sub>6</sub> = 17. The common difference d = ............",
-    "options": [
-      "−2",
-      "−1",
-      "1",
-      "2"
-    ],
-    "correctAnswer": 3,
-    "marks": 2,
-    "explanation": "Using the general term formula: a<sub>6</sub> = a<sub>1</sub> + 5d<br>⇒ 17 = 7 + 5d &nbsp;⇒&nbsp; 5d = 10 &nbsp;⇒&nbsp; <strong>d = 2</strong>."
-  },
-  {
-    "id": 8,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "In an arithmetic sequence, if a = 4 and d = 3, then the value of the 7th term a<sub>7</sub> = ............",
-    "options": [
-      "19",
-      "22",
-      "25",
-      "28"
-    ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "a<sub>7</sub> = a + 6d = 4 + 6(3) = 4 + 18 = <strong>22</strong>."
-  },
-  {
-    "id": 9,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "In an arithmetic sequence, if d = 4 and a<sub>8</sub> = 33, then the rule for the general term a<sub>n</sub> is:",
-    "options": [
-      "4n − 3",
-      "4n + 1",
-      "4n + 5",
-      "3n + 4"
-    ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "a<sub>8</sub> = a + 7d &nbsp;⇒&nbsp; 33 = a + 7(4) = a + 28 &nbsp;⇒&nbsp; a = 5.<br>Then a<sub>n</sub> = a + (n − 1)d = 5 + 4(n − 1) = <strong>4n + 1</strong>."
-  },
-  {
-    "id": 10,
-    "section": "Section 2: Idea (2) — General Term (a<sub>n</sub> = a + (n − 1)d) & Simultaneous Equations",
-    "question": "[Problem Solving] In an arithmetic sequence (a<sub>n</sub>), the 3rd term is 10 and the 8th term is 50 (a<sub>3</sub> = 10, a<sub>8</sub> = 50).<br>Find the first term a, the common difference d, and deduce a<sub>15</sub>:",
-    "options": [
-      "a = −6 , d = 8 , a₁₅ = 106",
-      "a = 2 , d = 4 , a₁₅ = 58",
-      "a = −4 , d = 7 , a₁₅ = 94",
-      "a = −6 , d = 8 , a₁₅ = 114"
-    ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "a<sub>3</sub> = a + 2d = 10<br>a<sub>8</sub> = a + 7d = 50<br>Subtracting gives: 5d = 40 &nbsp;⇒&nbsp; <strong>d = 8</strong>.<br>Substitute: a + 2(8) = 10 &nbsp;⇒&nbsp; <strong>a = −6</strong>.<br>General term: a<sub>n</sub> = −6 + 8(n − 1) = 8n − 14.<br>a<sub>15</sub> = 8(15) − 14 = 120 − 14 = <strong>106</strong>."
-  },
-  {
-    "id": 11,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "In the arithmetic sequence (1, 4, 7, 10, ...), the order of the first term whose value is strictly greater than 100 is:",
-    "options": [
-      "a₁₅",
-      "a₂₅",
-      "a₃₄",
-      "a₃₅"
-    ],
-    "correctAnswer": 3,
-    "marks": 2,
-    "explanation": "First term a = 1, common difference d = 3.<br>Set a<sub>n</sub> > 100 &nbsp;⇒&nbsp; 1 + 3(n − 1) > 100 &nbsp;⇒&nbsp; 3n − 2 > 100 &nbsp;⇒&nbsp; 3n > 102 &nbsp;⇒&nbsp; n > 34.<br>Since n is an integer, the first term is n = 35, which is <strong>a<sub>35</sub></strong>."
-  },
-  {
-    "id": 12,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "In the arithmetic sequence (1, 4, 7, 10, ...), the order of the term that equals 40 is:",
-    "options": [
-      "12",
-      "13",
-      "14",
-      "15"
-    ],
-    "correctAnswer": 2,
-    "marks": 2,
-    "explanation": "a<sub>n</sub> = 40 &nbsp;⇒&nbsp; 1 + 3(n − 1) = 40 &nbsp;⇒&nbsp; 3(n − 1) = 39 &nbsp;⇒&nbsp; n − 1 = 13 &nbsp;⇒&nbsp; <strong>n = 14</strong>."
-  },
-  {
-    "id": 13,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "In the arithmetic sequence (70, 66, 62, 58, ...), the order of the first negative term (a<sub>n</sub> < 0) is:",
-    "options": [
-      "17",
-      "18",
-      "19",
-      "20"
-    ],
-    "correctAnswer": 2,
-    "marks": 2,
-    "explanation": "First term a = 70, common difference d = −4.<br>Set a<sub>n</sub> < 0 &nbsp;⇒&nbsp; 70 + (n − 1)(−4) < 0 &nbsp;⇒&nbsp; 74 − 4n < 0 &nbsp;⇒&nbsp; 4n > 74 &nbsp;⇒&nbsp; n > 18.5.<br>The smallest integer is <strong>n = 19</strong> (value: a<sub>19</sub> = 70 + 18(−4) = −2)."
-  },
-  {
-    "id": 14,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "In the sequence where a = 1 and d = 3, the order of the greatest term whose value is strictly smaller than 100 is:",
-    "options": [
-      "32",
-      "33",
-      "34",
-      "35"
-    ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "We require a<sub>n</sub> < 100 &nbsp;⇒&nbsp; 1 + 3(n − 1) < 100 &nbsp;⇒&nbsp; 3n − 2 < 100 &nbsp;⇒&nbsp; 3n < 102 &nbsp;⇒&nbsp; n < 34.<br>The greatest integer strictly less than 34 is <strong>n = 33</strong> (since a<sub>33</sub> = 97 < 100, while a<sub>34</sub> = 100 which is not strictly smaller than 100)."
-  },
-  {
-    "id": 15,
-    "section": "Section 3: Idea (3) — Order & Positions of Specific Terms & Inequalities",
-    "question": "[Problem Solving] For the arithmetic sequence with d = 4 and a<sub>8</sub> = 33:<br>Find the value of a<sub>13</sub> and the order of the first term strictly greater than 500:",
-    "options": [
-      "a₁₃ = 53 , n = 125 (term value = 501)",
-      "a₁₃ = 57 , n = 126 (term value = 505)",
-      "a₁₃ = 49 , n = 124 (term value = 497)",
-      "a₁₃ = 53 , n = 126 (term value = 505)"
-    ],
-    "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "General term: a<sub>n</sub> = 4n + 1.<br>(a) a<sub>13</sub> = 4(13) + 1 = 52 + 1 = <strong>53</strong>.<br>(b) a<sub>n</sub> > 500 &nbsp;⇒&nbsp; 4n + 1 > 500 &nbsp;⇒&nbsp; 4n > 499 &nbsp;⇒&nbsp; n > 124.75 &nbsp;⇒&nbsp; <strong>n = 125</strong> (value: a<sub>125</sub> = 4(125) + 1 = 501)."
-  },
-  {
-    "id": 16,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "The sum of the first 10 terms of an arithmetic sequence where first term a = 3 and last term L = 21 is:",
-    "options": [
-      "24",
-      "90",
-      "105",
-      "120"
-    ],
-    "correctAnswer": 3,
-    "marks": 2,
-    "explanation": "S<sub>n</sub> = (n / 2)(a + L)<br>⇒ S<sub>10</sub> = (10 / 2)(3 + 21) = 5 × 24 = <strong>120</strong>."
-  },
-  {
-    "id": 17,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "The sum of all consecutive integer numbers from 201 to 300 inclusive is:",
-    "options": [
-      "2505",
-      "2550",
-      "501",
-      "25050"
-    ],
-    "correctAnswer": 3,
-    "marks": 2,
-    "explanation": "Number of terms n = 300 − 201 + 1 = 100.<br>First term a = 201, last term L = 300.<br>S<sub>100</sub> = (100 / 2)(201 + 300) = 50 × 501 = <strong>25050</strong>."
-  },
-  {
-    "id": 18,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "The sum of all two-digit odd positive numbers (11 + 13 + 15 + ... + 99) is:",
-    "options": [
-      "475",
-      "2475",
-      "7254",
-      "7542"
-    ],
-    "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "First term a = 11, common difference d = 2, last term L = 99.<br>Find n: 99 = 11 + 2(n − 1) &nbsp;⇒&nbsp; 88 = 2(n − 1) &nbsp;⇒&nbsp; n − 1 = 44 &nbsp;⇒&nbsp; n = 45 terms.<br>S<sub>45</sub> = (45 / 2)(11 + 99) = (45 / 2)(110) = 45 × 55 = <strong>2475</strong>."
-  },
-  {
-    "id": 19,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "In the arithmetic sequence (65, 61, 57, ...), the number of terms starting from the first term that yields the maximum sum is:",
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Stem-and-Leaf Representation",
+    "source": "Lesson 1 - Exercise 3",
+    "question": "From the opposite stem-and-leaf diagram representing marks of 20 students, find the value of the MEDIAN:\n<div class=\"stem-leaf-wrapper\">\n  <table class=\"stem-leaf-table\">\n    <thead>\n      <tr><th>Stem</th><th>Leaves</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>0</td><td>9</td></tr>\n      <tr><td>1</td><td>0 &nbsp; 2 &nbsp; 2 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5 &nbsp; 6 &nbsp; 6</td></tr>\n      <tr><td>2</td><td>0 &nbsp; 1 &nbsp; 1 &nbsp; 5 &nbsp; 7 &nbsp; 8 &nbsp; 9</td></tr>\n      <tr><td>3</td><td>1 &nbsp; 2 &nbsp; 3</td></tr>\n    </tbody>\n  </table>\n  <div class=\"stem-leaf-key\">Key: 1 | 4 = 14</div>\n</div>",
     "options": [
       "16",
       "17",
       "18",
-      "19"
+      "20"
+    ],
+    "correctAnswer": 2,
+    "explanation": "With <em>n</em> = 20 ordered values, the median is the average of the 10th and 11th values:<br>10th value = 16 (last leaf in stem 1), 11th value = 20 (first leaf in stem 2).<br>Median = (16 + 20) / 2 = <strong>18</strong>."
+  },
+  {
+    "id": 6,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Range from Stem-and-Leaf",
+    "source": "Exercise 3 - Q1",
+    "question": "From the stem-and-leaf diagram in Question 5, the RANGE of the given data set equals:\n<div class=\"stem-leaf-wrapper\">\n  <table class=\"stem-leaf-table\">\n    <thead>\n      <tr><th>Stem</th><th>Leaves</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>0</td><td>9</td></tr>\n      <tr><td>1</td><td>0 &nbsp; 2 &nbsp; 2 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5 &nbsp; 6 &nbsp; 6</td></tr>\n      <tr><td>2</td><td>0 &nbsp; 1 &nbsp; 1 &nbsp; 5 &nbsp; 7 &nbsp; 8 &nbsp; 9</td></tr>\n      <tr><td>3</td><td>1 &nbsp; 2 &nbsp; 3</td></tr>\n    </tbody>\n  </table>\n  <div class=\"stem-leaf-key\">Key: 1 | 4 = 14</div>\n</div>",
+    "options": [
+      "21",
+      "22",
+      "24",
+      "25"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Maximum value = 33, Minimum value = 9.<br>Range = Maximum − Minimum = 33 − 9 = <strong>24</strong>."
+  },
+  {
+    "id": 7,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Finding Missing Leaf m",
+    "source": "Specimen 2025",
+    "question": "The opposite data represents books in 15 school libraries. If the median for this data was 12, then the missing leaf <em>m</em> equals:\n<div class=\"stem-leaf-wrapper\">\n  <table class=\"stem-leaf-table\">\n    <thead>\n      <tr><th>Stem</th><th>Leaves</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>0</td><td>1 &nbsp; 1 &nbsp; 2 &nbsp; 3</td></tr>\n      <tr><td>1</td><td>0 &nbsp; 1 &nbsp; 1 &nbsp; <strong style=\"color:#FFD600; text-decoration:underline;\">m</strong> &nbsp; 3 &nbsp; 5</td></tr>\n      <tr><td>2</td><td>2 &nbsp; 4 &nbsp; 8</td></tr>\n      <tr><td>3</td><td>0 &nbsp; 3</td></tr>\n    </tbody>\n  </table>\n  <div class=\"stem-leaf-key\">Key: 1 | 5 = 15</div>\n</div>",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": 0,
+    "explanation": "There are 15 values, so the median is the (15 + 1)/2 = 8th ordered value.<br>Counting from smallest: 4 values in stem 0, followed by 5th (10), 6th (11), 7th (11), and 8th (10 + <em>m</em>).<br>Since median = 12: 10 + <em>m</em> = 12 ⇒ <em>m</em> = <strong>2</strong>."
+  },
+  {
+    "id": 8,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Lower Quartile Q1 of Single Data",
+    "source": "Exercise 4 - Q4",
+    "question": "The lower quartile <em>Q</em><sub>1</sub> of the set of ungrouped values: 7 , 4 , 3 , 11 , 9 , 8 , 2 is equal to:",
+    "options": [
+      "7",
+      "3",
+      "9",
+      "3.5"
     ],
     "correctAnswer": 1,
-    "marks": 2,
-    "explanation": "First term a = 65, common difference d = −4.<br>To obtain the maximum sum, sum all terms that are strictly positive (a<sub>n</sub> > 0):<br>65 + (n − 1)(−4) > 0 &nbsp;⇒&nbsp; 69 − 4n > 0 &nbsp;⇒&nbsp; 4n < 69 &nbsp;⇒&nbsp; n < 17.25 &nbsp;⇒&nbsp; <strong>n = 17</strong>.<br>(Notice a<sub>17</sub> = 65 − 16(4) = 1 > 0, while a<sub>18</sub> = −3 < 0 which decreases the sum)."
+    "explanation": "Sort ascendingly: 2, 3, 4, 7, 8, 9, 11 (<em>n</em> = 7).<br>Order of <em>Q</em><sub>1</sub> = (7 + 1) / 4 = 2nd value (median of lower half {2, 3, 4}) = <strong>3</strong>."
+  },
+  {
+    "id": 9,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Order of Quartiles Formula",
+    "source": "Test on Unit Two",
+    "question": "If the order of the first quartile <em>Q</em><sub>1</sub> of a set of single ungrouped values is 5.75, then the total number of values <em>n</em> in this set equals:",
+    "options": [
+      "23",
+      "22",
+      "24",
+      "21"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Order of <em>Q</em><sub>1</sub> = (<em>n</em> + 1) / 4 = 5.75<br>⇒ <em>n</em> + 1 = 4 × 5.75 = 23 ⇒ <em>n</em> = 23 − 1 = <strong>22</strong>."
+  },
+  {
+    "id": 10,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Semi-Interquartile Relation",
+    "source": "Exercise 4 - Lesson 2",
+    "question": "If the semi-interquartile range of a data set is 9.5 and the lower quartile <em>Q</em><sub>1</sub> = 31, then the upper quartile <em>Q</em><sub>3</sub> equals:",
+    "options": [
+      "21.5",
+      "40.5",
+      "50",
+      "59"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Semi-interquartile range = (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) / 2 = 9.5<br>⇒ <em>Q</em><sub>3</sub> − 31 = 2 × 9.5 = 19 ⇒ <em>Q</em><sub>3</sub> = 31 + 19 = <strong>50</strong>."
+  },
+  {
+    "id": 11,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Interquartile Range Relation",
+    "source": "Exercise 4 - Problem 16",
+    "question": "If the semi-interquartile range of a set of values is 9, then the interquartile range (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) equals:",
+    "options": [
+      "9",
+      "4.5",
+      "18",
+      "5"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Interquartile range (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) = 2 × (semi-interquartile range) = 2 × 9 = <strong>18</strong>."
+  },
+  {
+    "id": 12,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Algebraic Properties of Quartiles",
+    "source": "Lesson 2 - Problem 27",
+    "question": "If <em>Q</em><sub>3</sub> + <em>Q</em><sub>1</sub> = 35 and (<em>Q</em><sub>3</sub>)<sup>2</sup> − (<em>Q</em><sub>1</sub>)<sup>2</sup> = 280, then the semi-interquartile range of the data set equals:",
+    "options": [
+      "245",
+      "140",
+      "8",
+      "4"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Factor difference of two squares: (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>)(<em>Q</em><sub>3</sub> + <em>Q</em><sub>1</sub>) = 280<br>⇒ 35(<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) = 280 ⇒ <em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub> = 8.<br>Semi-interquartile range = (<em>Q</em><sub>3</sub> − <em>Q</em><sub>1</sub>) / 2 = 8 / 2 = <strong>4</strong>."
+  },
+  {
+    "id": 13,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Box-and-Whisker Plot Analysis",
+    "source": "Unit 2 - Exercise 4",
+    "question": "In the opposite box-and-whisker plot, if the semi-interquartile range equals 5, then the value of upper quartile <em>A</em> equals:\n<div class=\"diagram-container\">\n  <svg viewBox=\"0 0 460 125\" class=\"exam-diagram\" style=\"max-width: 440px; width: 100%;\">\n    <!-- Axis Line -->\n    <line x1=\"25\" y1=\"90\" x2=\"435\" y2=\"90\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <!-- Whiskers Horizontal -->\n    <line x1=\"55\" y1=\"48\" x2=\"100\" y2=\"48\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" />\n    <line x1=\"345\" y1=\"48\" x2=\"405\" y2=\"48\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" />\n    <!-- Min & Max Whisker Caps -->\n    <line x1=\"55\" y1=\"32\" x2=\"55\" y2=\"64\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" />\n    <line x1=\"405\" y1=\"32\" x2=\"405\" y2=\"64\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" />\n    <!-- IQR Box (from Q1=4 to Q3=A) -->\n    <rect x=\"100\" y=\"25\" width=\"245\" height=\"46\" rx=\"4\" fill=\"rgba(108, 99, 255, 0.25)\" stroke=\"#6C63FF\" stroke-width=\"2.5\" />\n    <!-- Median Line at x=165 (value 7) -->\n    <line x1=\"165\" y1=\"25\" x2=\"165\" y2=\"71\" stroke=\"#FFD600\" stroke-width=\"3\" />\n    <!-- Tick Marks -->\n    <line x1=\"55\" y1=\"84\" x2=\"55\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <line x1=\"100\" y1=\"84\" x2=\"100\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <line x1=\"165\" y1=\"84\" x2=\"165\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <line x1=\"345\" y1=\"84\" x2=\"345\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <line x1=\"405\" y1=\"84\" x2=\"405\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2\" />\n    <!-- Tick Labels -->\n    <text x=\"55\" y=\"114\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\">2</text>\n    <text x=\"100\" y=\"114\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\">4</text>\n    <text x=\"165\" y=\"114\" fill=\"#FFD600\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">7</text>\n    <text x=\"345\" y=\"114\" fill=\"#FF6584\" font-family=\"Poppins, sans-serif\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">A</text>\n    <text x=\"405\" y=\"114\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\">16</text>\n  </svg>\n</div>",
+    "options": [
+      "9",
+      "12",
+      "14",
+      "15"
+    ],
+    "correctAnswer": 2,
+    "explanation": "From the box plot, <em>Q</em><sub>1</sub> = 4 and <em>Q</em><sub>3</sub> = <em>A</em>.<br>Semi-interquartile range = (<em>A</em> − 4) / 2 = 5 ⇒ <em>A</em> − 4 = 10 ⇒ <em>A</em> = <strong>14</strong>."
+  },
+  {
+    "id": 14,
+    "section": "Unit 2 • Advanced Measurements in Statistics",
+    "topic": "Quartiles of Frequency Sets",
+    "source": "Exercise 5 - Lesson 3",
+    "question": "From the opposite ascending cumulative frequency table of sets (total <em>n</em> = 24), the ORDER of the first quartile <em>Q</em><sub>1</sub> is:\n<div class=\"data-table-wrapper\">\n  <table class=\"exam-data-table\">\n    <thead>\n      <tr>\n        <th>Upper Boundaries</th>\n        <th>Ascending Cumulative Freq.</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td>Less than 4</td><td>0</td></tr>\n      <tr><td>Less than 8</td><td>2</td></tr>\n      <tr><td>Less than 12</td><td>6</td></tr>\n      <tr><td>Less than 16</td><td>14</td></tr>\n      <tr><td>Less than 20</td><td>20</td></tr>\n      <tr><td>Less than 24</td><td>24</td></tr>\n    </tbody>\n  </table>\n</div>",
+    "options": [
+      "6.45",
+      "7",
+      "6",
+      "4"
+    ],
+    "correctAnswer": 2,
+    "explanation": "For grouped frequency tables, the order of the first quartile <em>Q</em><sub>1</sub> = <em>n</em> / 4 = 24 / 4 = <strong>6</strong>."
+  },
+  {
+    "id": 15,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Random Variable Classification",
+    "source": "Exercise 10 - Unit 4",
+    "question": "All the following practical statistical variables express a discrete random variable EXCEPT:",
+    "options": [
+      "Stock counts",
+      "Telephone calls",
+      "Highway accidents",
+      "Player height"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Stock counts, telephone calls, and highway accidents take countable whole-number values (discrete). <strong>Player height</strong> is measured over a continuous real interval."
+  },
+  {
+    "id": 16,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Range of Random Variable",
+    "source": "Exercise 10 - Q4",
+    "question": "If a coin is tossed two consecutive times and <em>X</em> is the random variable representing the number of heads, then the range of <em>X</em> is:",
+    "options": [
+      "{ 1 , 2 }",
+      "{ 0 , 1 , 2 }",
+      "{ 1 }",
+      "{ 2 }"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Possible outcomes are {HH, HT, TH, TT}. Number of heads can be 0, 1, or 2.<br>So range of <em>X</em> = <strong>{ 0 , 1 , 2 }</strong>."
+  },
+  {
+    "id": 17,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Discrete Probability Distribution",
+    "source": "1st Session 2023",
+    "question": "If <em>X</em> is a discrete random variable whose probability distribution is given in the opposite table, then the value of constant <em>a</em> equals:\n<div class=\"data-table-wrapper\">\n  <table class=\"exam-data-table\">\n    <tbody>\n      <tr><th><em>X<sub>r</sub></em></th><td>1</td><td>2</td><td>4</td><td>6</td></tr>\n      <tr><th><em>f</em>(<em>X<sub>r</sub></em>)</th><td>0.2</td><td><strong style=\"color:#FFD600;\"><em>a</em></strong></td><td>0.4</td><td>0.1</td></tr>\n    </tbody>\n  </table>\n</div>",
+    "options": [
+      "0.3",
+      "0.5",
+      "0.6",
+      "0.7"
+    ],
+    "correctAnswer": 0,
+    "explanation": "In any probability distribution, &sum;<em>f</em>(<em>X<sub>r</sub></em>) = 1:<br>0.2 + <em>a</em> + 0.4 + 0.1 = 1 ⇒ 0.7 + <em>a</em> = 1 ⇒ <em>a</em> = <strong>0.3</strong>."
+  },
+  {
+    "id": 18,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Coefficient of Variation (C.V.)",
+    "source": "2nd Session 2023",
+    "question": "If the mean (<em>&mu;</em>) of a random variable is equal to 100, and its variance (<em>&sigma;</em><sup>2</sup>) equals 16, then its coefficient of variation equals:",
+    "options": [
+      "4%",
+      "16%",
+      "32%",
+      "64%"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Standard deviation <em>&sigma;</em> = &radic;16 = 4.<br>Coefficient of variation = (<em>&sigma;</em> / |<em>&mu;</em>|) × 100% = (4 / 100) × 100% = <strong>4%</strong>."
+  },
+  {
+    "id": 19,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Mathematical Expectation",
+    "source": "2nd Session 2023",
+    "question": "If <em>X</em> is a discrete random variable whose probability distribution is shown in the opposite table, then its mathematical expectation (<em>&mu;</em>) equals:\n<div class=\"data-table-wrapper\">\n  <table class=\"exam-data-table\">\n    <tbody>\n      <tr><th><em>X<sub>r</sub></em></th><td>−1</td><td>0</td><td>2</td></tr>\n      <tr><th><em>f</em>(<em>X<sub>r</sub></em>)</th><td>1 / 6</td><td>1 / 3</td><td>1 / 2</td></tr>\n    </tbody>\n  </table>\n</div>",
+    "options": [
+      "1 / 6",
+      "1 / 2",
+      "2 / 3",
+      "5 / 6"
+    ],
+    "correctAnswer": 3,
+    "explanation": "<em>&mu;</em> = &sum;<em>X<sub>r</sub></em> &middot; <em>f</em>(<em>X<sub>r</sub></em>) = (−1)(1/6) + (0)(1/3) + (2)(1/2) = −1/6 + 0 + 1 = <strong>5 / 6</strong>."
   },
   {
     "id": 20,
-    "section": "Section 4: Idea (4) — Sum of Arithmetic Sequences (S<sub>n</sub>), Partial Sums & Maximum Sum",
-    "question": "[Problem Solving] For the arithmetic sequence: (90, 84, 78, ...)<br>Calculate the sum of the first 20 terms (S<sub>20</sub>), and the partial sum from the 10th term to the 20th term (a<sub>10</sub> + a<sub>11</sub> + ... + a<sub>20</sub>):",
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Bernoulli Experiment Law",
+    "source": "Exercise 11 - Q1",
+    "question": "If the probability of success in a random experiment equals 0.35, then the probability of failure in this experiment equals:",
     "options": [
-      "S₂₀ = 660 , Partial Sum = 66",
-      "S₂₀ = 720 , Partial Sum = 72",
-      "S₂₀ = 660 , Partial Sum = 114",
-      "S₂₀ = 594 , Partial Sum = 66"
+      "0.45",
+      "0.55",
+      "0.65",
+      "0.75"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Probability of failure = 1 − Probability of success = 1 − 0.35 = <strong>0.65</strong>."
+  },
+  {
+    "id": 21,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Geometric Probability Law",
+    "source": "Exercise 11 - Lesson 2",
+    "question": "If <em>X</em> follows a geometric distribution where <em>X</em> &sim; <em>G</em>(0.2), then the probability that the first success occurs on the 3rd trial <em>P</em>(<em>X</em> = 3) is:",
+    "options": [
+      "16 / 125",
+      "4 / 125",
+      "16 / 625",
+      "32 / 125"
     ],
     "correctAnswer": 0,
-    "marks": 2,
-    "explanation": "First term a = 90, common difference d = −6.<br>(a) S<sub>20</sub> = (20 / 2)[2(90) + 19(−6)] = 10[180 − 114] = 10 × 66 = <strong>660</strong>.<br>(b) Partial sum from 10th to 20th term has (20 − 10 + 1) = 11 terms.<br>a<sub>10</sub> = 90 + 9(−6) = 36, and a<sub>20</sub> = 90 + 19(−6) = −24.<br>Sum = (11 / 2)(36 + (−24)) = (11 / 2)(12) = <strong>66</strong>.<br>(Alternatively: S<sub>20</sub> − S<sub>9</sub> = 660 − 594 = 66)."
+    "explanation": "Given <em>S</em> = 0.2 = 1/5, so <em>F</em> = 1 − 0.2 = 0.8 = 4/5.<br><em>P</em>(<em>X</em> = 3) = <em>F</em><sup>2</sup> &middot; <em>S</em> = (4/5)<sup>2</sup> &middot; (1/5) = (16/25)(1/5) = <strong>16 / 125</strong>."
+  },
+  {
+    "id": 22,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Expectation of Geometric X~G(S)",
+    "source": "Lesson 2 - Problem 11",
+    "question": "The mathematical expectation (average) of a geometric distribution whose probability of success in each trial is <em>S</em> = 0.4 equals:",
+    "options": [
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "correctAnswer": 0,
+    "explanation": "For a geometric distribution <em>X</em> &sim; <em>G</em>(<em>S</em>), the expectation <em>&mu;</em> = 1 / <em>S</em> = 1 / 0.4 = <strong>2.5</strong>."
+  },
+  {
+    "id": 23,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Binomial Probability Law",
+    "source": "Unit 4 - Exercise 11",
+    "question": "If <em>X</em> follows a binomial distribution where <em>X</em> &sim; <em>B</em>(5 , 2/3), then the probability of getting exactly 4 successes <em>P</em>(<em>X</em> = 4) equals:",
+    "options": [
+      "80 / 81",
+      "10 / 243",
+      "80 / 243",
+      "16 / 243"
+    ],
+    "correctAnswer": 2,
+    "explanation": "<em>P</em>(<em>X</em> = 4) = <sup>5</sup>C<sub>4</sub> &middot; (2/3)<sup>4</sup> &middot; (1/3)<sup>1</sup> = 5 × (16/81) × (1/3) = <strong>80 / 243</strong>."
+  },
+  {
+    "id": 24,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Binomial Expectation mu = n * S",
+    "source": "Problem 24 - Lesson 2",
+    "question": "If <em>X</em> is a binomial random variable such that <em>X</em> &sim; <em>B</em>(<em>n</em> , 0.4) and its mathematical expectation equals 8, then the number of trials <em>n</em> equals:",
+    "options": [
+      "10",
+      "20",
+      "40",
+      "60"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For a binomial distribution, <em>&mu;</em> = <em>n</em> &middot; <em>S</em> ⇒ 8 = <em>n</em> × 0.4 ⇒ <em>n</em> = 8 / 0.4 = <strong>20</strong>."
+  },
+  {
+    "id": 25,
+    "section": "Unit 4 • Random Variables & Probability Distributions",
+    "topic": "Continuous Density Function",
+    "source": "2nd Session 2024",
+    "question": "If the continuous random variable <em>X</em> has the p.d.f. <em>f</em>(<em>x</em>) = <em>kx</em> for 2 &le; <em>X</em> &le; 4 (and 0 otherwise) as shown opposite, then constant <em>k</em> equals:\n<div class=\"diagram-container\">\n  <svg viewBox=\"0 0 380 175\" class=\"exam-diagram\" style=\"max-width: 380px; width: 100%;\">\n    <defs>\n      <marker id=\"arrowAxis\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n        <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#cbd5e1\" />\n      </marker>\n    </defs>\n    <!-- Shaded Region Area = 1 (x=140 -> 260, height f(2)=110->95, f(4)=110->55) -->\n    <polygon points=\"140,135 140,95 260,55 260,135\" fill=\"rgba(0, 200, 83, 0.22)\" stroke=\"#00E676\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" />\n    <!-- Axes -->\n    <line x1=\"45\" y1=\"145\" x2=\"45\" y2=\"18\" stroke=\"#cbd5e1\" stroke-width=\"2\" marker-end=\"url(#arrowAxis)\" />\n    <line x1=\"30\" y1=\"135\" x2=\"345\" y2=\"135\" stroke=\"#cbd5e1\" stroke-width=\"2\" marker-end=\"url(#arrowAxis)\" />\n    <!-- Line f(x) = kx -->\n    <line x1=\"90\" y1=\"112\" x2=\"295\" y2=\"43\" stroke=\"#FFD600\" stroke-width=\"3\" />\n    <!-- Vertical Dashed Boundary Lines at x=2 and x=4 -->\n    <line x1=\"140\" y1=\"95\" x2=\"140\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"2\" />\n    <line x1=\"260\" y1=\"55\" x2=\"260\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"2\" />\n    <!-- Labels -->\n    <text x=\"58\" y=\"25\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"13\" font-weight=\"600\">f(x)</text>\n    <text x=\"348\" y=\"130\" fill=\"#e2e8f0\" font-family=\"Poppins, sans-serif\" font-size=\"13\" font-weight=\"600\">x</text>\n    <text x=\"200\" y=\"54\" fill=\"#FFD600\" font-family=\"Poppins, sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" transform=\"rotate(-18 200 54)\">f(x) = k x</text>\n    <text x=\"200\" y=\"110\" fill=\"#00E676\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Area = 1</text>\n    <text x=\"140\" y=\"155\" fill=\"#ffffff\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">2</text>\n    <text x=\"260\" y=\"155\" fill=\"#ffffff\" font-family=\"Poppins, sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">4</text>\n  </svg>\n</div>",
+    "options": [
+      "1 / 6",
+      "1 / 3",
+      "1 / 2",
+      "3 / 4"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Total area under <em>f</em>(<em>x</em>) from 2 to 4 equals 1 (trapezoid with parallel sides <em>f</em>(2) = 2<em>k</em> and <em>f</em>(4) = 4<em>k</em>, height = 4 − 2 = 2):<br>Area = [ (2<em>k</em> + 4<em>k</em>) / 2 ] × 2 = 6<em>k</em> = 1 ⇒ <em>k</em> = <strong>1 / 6</strong>."
   }
 ];
     const CLOUD_DB_URL = 'https://kvdb.io/GvjcdMkHLaYt5Q96PYXJRQ/results';
@@ -697,8 +854,7 @@
     let rawResults = [];
     let isFetching = false;
 
-    // Check Auth
-    if (sessionStorage.getItem('senior2_admin_auth') === 'true') {
+    if (sessionStorage.getItem('statistics_admin_auth') === 'true') {
       showDashboard();
     }
 
@@ -706,7 +862,7 @@
       e.preventDefault();
       const pw = document.getElementById('adminPasswordInput').value;
       if (pw === 'admin2024') {
-        sessionStorage.setItem('senior2_admin_auth', 'true');
+        sessionStorage.setItem('statistics_admin_auth', 'true');
         showDashboard();
       } else {
         alert('Incorrect password. Please try again.');
@@ -714,7 +870,7 @@
     }
 
     function logout() {
-      sessionStorage.removeItem('senior2_admin_auth');
+      sessionStorage.removeItem('statistics_admin_auth');
       location.reload();
     }
 
@@ -722,7 +878,7 @@
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('dashboardScreen').style.display = 'flex';
       fetchDashboardData();
-      setInterval(fetchDashboardData, 10000); // Polling every 10 seconds
+      setInterval(fetchDashboardData, 10000);
     }
 
     async function fetchDashboardData() {
@@ -758,10 +914,10 @@
 
       if (count === 0) {
         document.getElementById('statAvgScore').textContent = '0%';
-        document.getElementById('statAvgRaw').textContent = '0 / 40 avg mark';
-        document.getElementById('statHighestScore').textContent = '0 / 40';
+        document.getElementById('statAvgRaw').textContent = '0 / 25 avg mark';
+        document.getElementById('statHighestScore').textContent = '0 / 25';
         document.getElementById('statHighestPct').textContent = '0% highest mark';
-        document.getElementById('statLowestScore').textContent = '0 / 40';
+        document.getElementById('statLowestScore').textContent = '0 / 25';
         document.getElementById('statLowestPct').textContent = '0% lowest mark';
         return;
       }
@@ -773,14 +929,14 @@
       const avgPct = (pcts.reduce((a, b) => a + b, 0) / count).toFixed(1);
       const maxScore = Math.max(...scores);
       const minScore = Math.min(...scores);
-      const maxPct = ((maxScore / 40) * 100).toFixed(0);
-      const minPct = ((minScore / 40) * 100).toFixed(0);
+      const maxPct = Math.round((maxScore / 25) * 100);
+      const minPct = Math.round((minScore / 25) * 100);
 
       document.getElementById('statAvgScore').textContent = avgPct + '%';
-      document.getElementById('statAvgRaw').textContent = avgScore + ' / 40 avg mark';
-      document.getElementById('statHighestScore').textContent = maxScore + ' / 40';
+      document.getElementById('statAvgRaw').textContent = avgScore + ' / 25 avg mark';
+      document.getElementById('statHighestScore').textContent = maxScore + ' / 25';
       document.getElementById('statHighestPct').textContent = maxPct + '% highest mark';
-      document.getElementById('statLowestScore').textContent = minScore + ' / 40';
+      document.getElementById('statLowestScore').textContent = minScore + ' / 25';
       document.getElementById('statLowestPct').textContent = minPct + '% lowest mark';
     }
 
@@ -794,7 +950,16 @@
 
     function renderTable() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const filtered = rawResults.filter(r => (r.studentName || '').toLowerCase().includes(q));
+      const gf = document.getElementById('gradeFilter').value;
+      const filtered = rawResults
+        .filter(r => {
+          const nameMatch = (r.studentName || '').toLowerCase().includes(q);
+          const grade = getGradeDetails(Number(r.percentage) || 0);
+          const gradeMatch = gf === 'ALL' || grade.label === gf;
+          return nameMatch && gradeMatch;
+        })
+        .sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+
       const tbody = document.getElementById('resultsTableBody');
 
       if (filtered.length === 0) {
@@ -804,19 +969,22 @@
 
       let html = '';
       filtered.forEach((r, idx) => {
-        const grade = getGradeDetails(r.percentage);
-        const dateStr = r.timestamp ? new Date(r.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ', ' + new Date(r.timestamp).toLocaleDateString() : 'N/A';
+        const grade = getGradeDetails(Number(r.percentage) || 0);
+        const dateStr = r.timestamp
+          ? new Date(r.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ', ' + new Date(r.timestamp).toLocaleDateString()
+          : 'N/A';
+        const totalM = r.total || 25;
 
         html += `
           <tr>
             <td style="color: var(--text-dim); font-weight: 600;">${idx + 1}</td>
             <td style="font-weight: 600; color: #fff;">${escapeHtml(r.studentName || 'Student')}</td>
-            <td><strong style="color: #ffd600;">${r.score}</strong> <span style="color: var(--text-dim);">/ 40</span></td>
+            <td><strong style="color: #ffd600;">${r.score}</strong> <span style="color: var(--text-dim);">/ ${totalM}</span></td>
             <td><strong>${r.percentage}%</strong></td>
             <td><span class="badge ${grade.class}">${grade.label}</span></td>
-            <td style="color: var(--text-muted); font-variant-numeric: tabular-nums;">${r.timeTaken || 'N/A'}</td>
+            <td style="color: var(--text-muted); font-variant-numeric: tabular-nums;">${escapeHtml(r.timeTaken || 'N/A')}</td>
             <td style="color: var(--text-muted); font-size: 0.85rem;">${dateStr}</td>
-            <td style="text-align: right;">
+            <td style="text-align: right; white-space: nowrap;">
               <button class="btn btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; margin-right: 0.35rem;" onclick="viewStudentDetails('${r.id}')">Details</button>
               <button class="btn btn-danger" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="deleteStudentResult('${r.id}')">Delete</button>
             </td>
@@ -831,8 +999,10 @@
       const student = rawResults.find(r => r.id === id);
       if (!student) return;
 
+      const totalM = student.total || 25;
       document.getElementById('modalStudentName').textContent = student.studentName;
-      document.getElementById('modalStudentMeta').textContent = `Score: ${student.score} / 40 (${student.percentage}%) • Time Taken: ${student.timeTaken || 'N/A'}`;
+      document.getElementById('modalStudentMeta').textContent =
+        `Score: ${student.score} / ${totalM} (${student.percentage}%) • Time Taken: ${student.timeTaken || 'N/A'}`;
 
       const answersMap = {};
       (student.answers || []).forEach(a => answersMap[a.questionId] = a);
@@ -847,14 +1017,14 @@
 
         html += `
           <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1rem;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-              <div style="font-weight: 700; color: #fff;">Q${i + 1} (2 Marks)</div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; gap: 0.5rem;">
+              <div style="font-weight: 700; color: #fff;">Q${i + 1} <span style="color:var(--text-muted); font-weight:500; font-size:0.85rem;">(1 Mark • ${q.source})</span></div>
               <div>
-                ${!isAnswered ? '<span class="badge badge-fail">⚠️ Not Answered</span>' : (isCorrect ? '<span class="badge badge-excellent">✓ Correct (+2)</span>' : '<span class="badge badge-fail">✗ Incorrect (0)</span>')}
+                ${!isAnswered ? '<span class="badge badge-fail">⚠️ Not Answered</span>' : (isCorrect ? '<span class="badge badge-excellent">✓ Correct (+1)</span>' : '<span class="badge badge-fail">✗ Incorrect (0)</span>')}
               </div>
             </div>
-            <div style="font-size: 0.95rem; line-height: 1.5; color: var(--text-main); margin-bottom: 1rem;">${q.question}</div>
-            
+            <div style="font-size: 0.95rem; line-height: 1.55; color: var(--text-main); margin-bottom: 1rem;">${q.question}</div>
+
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 0.85rem;">
               ${q.options.map((opt, optIdx) => {
                 let border = '1px solid rgba(255,255,255,0.08)';
@@ -877,7 +1047,7 @@
             </div>
 
             <div style="font-size: 0.85rem; color: #a5b4fc; background: rgba(108,99,255,0.08); padding: 0.65rem 0.85rem; border-radius: 8px; line-height: 1.5;">
-              <strong>Step-by-step Solution:</strong><br>${q.explanation}
+              <strong>Model Solution:</strong><br>${q.explanation}
             </div>
           </div>
         `;
@@ -928,16 +1098,16 @@
         alert('No results to export.');
         return;
       }
-      let csv = 'Student Name,Score (Out of 40),Percentage,Grade,Time Taken,Submission Date\n';
+      let csv = 'Student Name,Score (Out of 25),Percentage,Grade,Time Taken,Submission Date\n';
       rawResults.forEach(r => {
-        const grade = getGradeDetails(r.percentage);
+        const grade = getGradeDetails(Number(r.percentage) || 0);
         const dateStr = r.timestamp ? new Date(r.timestamp).toISOString() : '';
         csv += `"${(r.studentName || '').replace(/"/g, '""')}",${r.score},${r.percentage}%,${grade.label},"${r.timeTaken || ''}","${dateStr}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'Senior2_Math_Exam_Results_Eng_Mahmoud_Eltanboly.csv';
+      link.download = 'Statistics_Exam_Results_Eng_Mohamed_Mesbah.csv';
       link.click();
     }
 
